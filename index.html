@@ -3232,12 +3232,102 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 applyTheme(curTheme);
 setScreen('intro');
 </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
+ <!-- Yeni Sürüm Bildirim Çubuğu -->
+<div id="pwa-update-banner" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;background:#0f172a;border:1.5px solid #38bdf8;color:#f1f5fb;padding:10px 14px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.5);align-items:center;gap:12px;font-size:13.5px;font-weight:600;max-width:92vw">
+  <span>Yeni güncelleme hazır!</span>
+  <button id="pwa-reload-btn" style="background:#38bdf8;color:#0b1018;border:0;padding:6px 12px;border-radius:8px;font-weight:800;cursor:pointer">Yenile</button>
+</div>
+
+<script>
+// 1. SERVICE WORKER & OTOMATİK GÜNCELLEME BİLDİRİMİ
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', async () => {
+    const reg = await navigator.serviceWorker.register('./sw.js');
+    const banner = document.getElementById('pwa-update-banner');
+    const reloadBtn = document.getElementById('pwa-reload-btn');
+
+    const showUpdate = (worker) => {
+      banner.style.display = 'flex';
+      reloadBtn.onclick = () => {
+        worker.postMessage({ type: 'SKIP_WAITING' });
+      };
+    };
+
+    if (reg.waiting) showUpdate(reg.waiting);
+
+    reg.addEventListener('updatefound', () => {
+      const newWorker = reg.installing;
+      newWorker.addEventListener('statechange', () => {
+        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+          showUpdate(newWorker);
+        }
+      });
     });
+
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!refreshing) {
+        refreshing = true;
+        window.location.reload();
+      }
+    });
+  });
+}
+
+// 2. WAKE LOCK API (Antrenman sırasında ekranın kapanmasını engeller)
+let wakeLock = null;
+async function enableWakeLock() {
+  if ('wakeLock' in navigator) {
+    try {
+      wakeLock = await navigator.wakeLock.request('screen');
+    } catch (err) {}
   }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') enableWakeLock();
+});
+enableWakeLock();
+
+// 3. ARKA PLAN UYUMLU ZAMAN DAMGALI DİNLENME SAYACI YARDIMCISI
+window.BodyGappTimer = {
+  endTime: 0,
+  interval: null,
+  start(seconds, onTick, onDone) {
+    clearInterval(this.interval);
+    this.endTime = Date.now() + seconds * 1000;
+    this.interval = setInterval(() => {
+      const left = Math.max(0, Math.ceil((this.endTime - Date.now()) / 1000));
+      onTick(left);
+      if (left <= 0) {
+        clearInterval(this.interval);
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        if (onDone) onDone();
+      }
+    }, 250);
+  },
+  add(deltaSeconds) {
+    this.endTime += deltaSeconds * 1000;
+  },
+  stop() {
+    clearInterval(this.interval);
+    this.endTime = 0;
+  }
+};
+
+// 4. 7 GÜNLÜK OTOMATİK YEDEK HATIRLATICISI
+window.addEventListener('load', () => {
+  const lastBackup = Number(localStorage.getItem('spor-takip-lastbackup') || 0);
+  const sevenDays = 7 * 24 * 60 * 60 * 1000;
+  if (localStorage.getItem('spor-takip-v3') && Date.now() - lastBackup > sevenDays) {
+    setTimeout(() => {
+      const toast = document.createElement('div');
+      toast.textContent = 'Hatırlatma: 7 gündür JSON yedeği almadın (Ayar & Yedek).';
+      toast.style.cssText = 'position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#1e293b;border:1px solid #fbbf24;color:#fef3c7;padding:9px 14px;border-radius:10px;font-size:12.5px;z-index:9998;max-width:90vw;text-align:center';
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 5500);
+    }, 2500);
+  }
+});
 </script>
 </body>
 </html>
