@@ -3232,5 +3232,12 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
 applyTheme(curTheme);
 setScreen('intro');
 </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js');
+    });
+  }
+</script>
 </body>
 </html>
