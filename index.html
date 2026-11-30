@@ -140,7 +140,7 @@ button:active:not(:disabled){transform:scale(.985)}
 
 /* Üst segment kontrolü */
 .seg{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
   background:var(--bg-elev);
   border:1px solid var(--line);
   border-radius:var(--r-md);
@@ -151,10 +151,10 @@ button:active:not(:disabled){transform:scale(.985)}
 .seg button{
   border:1px solid transparent;
   background:transparent;
-  padding:9px 8px;
+  padding:9px 2px;
   border-radius:10px;
   font-weight:600;
-  font-size:14px;
+  font-size:13px;
   color:var(--mu)
 }
 .seg .on{
@@ -357,6 +357,124 @@ input::placeholder{color:var(--mu-2);font-weight:500}
   white-space:nowrap
 }
 
+/* Listeden hareket seçme */
+.pickbtn{
+  width:100%;
+  margin:4px 0 10px;
+  padding:14px;
+  border-radius:var(--r-md);
+  border:1px solid rgba(56,189,248,.4);
+  background:var(--ac-soft);
+  color:var(--ac);
+  font-weight:700;
+  font-size:15px
+}
+.pickbtn:hover{background:rgba(56,189,248,.22)}
+.or{color:var(--mu-2);font-size:12px;font-weight:600;margin:2px 4px 6px;text-align:center}
+#pk{
+  position:fixed;inset:0;z-index:22;
+  background:rgba(6,10,16,.72);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;justify-content:center
+}
+#pk[hidden]{display:none}
+.pk-sheet{
+  width:100%;max-width:520px;
+  height:88vh;height:88dvh;
+  display:flex;flex-direction:column;
+  background:var(--card);
+  border:1px solid var(--line-strong);
+  border-bottom:0;
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -12px 40px rgba(0,0,0,.45);
+  padding:14px 14px 0
+}
+.pk-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.pk-hd b{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.pk-sheet .pk-q{
+  text-align:left;padding:12px 14px;font-size:16px;
+  background:var(--in);border-radius:var(--r-md)
+}
+.pk-chips{
+  display:flex;gap:6px;overflow-x:auto;
+  padding:10px 0 8px;margin:0 -14px;padding-left:14px;padding-right:14px;
+  scrollbar-width:none
+}
+.pk-chips::-webkit-scrollbar{display:none}
+.pk-chips button{
+  flex:none;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--bg-elev);
+  color:var(--mu);font-weight:600;font-size:13.5px;white-space:nowrap
+}
+.pk-chips button.on{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.pk-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px 12px}
+.pk-reg{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:var(--mu);margin:12px 2px 6px
+}
+.pki{
+  display:flex;align-items:center;gap:10px;
+  width:100%;text-align:left;
+  padding:11px 12px;margin-bottom:6px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--bg-elev);
+  color:var(--tx)
+}
+.pki .ck{
+  width:20px;height:20px;flex:none;border-radius:6px;
+  border:1.5px solid var(--line-strong);
+  display:grid;place-items:center;
+  font-size:13px;font-weight:800;color:transparent
+}
+.pki .nm{flex:1;font-weight:600;font-size:14.5px;line-height:1.3}
+.pki .nm i{font-style:normal;color:var(--warn);margin-right:4px}
+.pki .eq{font-size:11.5px;color:var(--mu-2);font-weight:600;white-space:nowrap}
+.pki.sel{border-color:var(--ac);background:var(--ac-soft)}
+.pki.sel .ck{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.pki.have{opacity:.5;cursor:default}
+.pki.have .ck{border-style:dashed}
+.pk-empty{text-align:center;color:var(--mu);padding:28px 0;font-size:14px}
+.pk-ft{
+  padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 12px);
+  border-top:1px solid var(--line);
+  background:var(--card)
+}
+.pk-ft button{
+  width:100%;padding:14px;border:0;border-radius:var(--r-md);
+  background:var(--ac);color:var(--ac-ink);font-weight:800;font-size:15.5px
+}
+.pk-ft button:disabled{background:var(--card-2);color:var(--mu-2);cursor:not-allowed}
+.pk-note{color:var(--mu-2);font-size:11.5px;text-align:center;margin:0 0 8px}
+
+/* Hareket bilgi kartı */
+#inf{position:fixed;inset:0;z-index:24;background:rgba(6,10,16,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+#inf[hidden]{display:none}
+#inf .pk-sheet{height:auto;max-height:90vh;max-height:90dvh}
+.inf-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+.bm{width:100%;max-width:320px;display:block;margin:4px auto 6px}
+.bb{fill:rgba(148,175,214,.07);stroke:rgba(148,175,214,.22);stroke-width:.8}
+.mz{fill:rgba(148,175,214,.1);stroke:rgba(148,175,214,.2);stroke-width:.5}
+.mz.p{fill:var(--ac);stroke:var(--ac)}
+.mz.s{fill:rgba(56,189,248,.36);stroke:rgba(56,189,248,.6)}
+.bt{fill:var(--mu);font-size:9px;text-anchor:middle;font-weight:600}
+.bml{display:flex;flex-direction:column;gap:4px;font-size:13.5px;margin:6px 2px 4px}
+.bml .p{color:var(--ac);font-weight:700}.bml .s{color:var(--mu)}
+.inf-st{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:14px}
+.inf-tip{background:var(--ac-soft);border:1px solid rgba(56,189,248,.28);border-radius:var(--r-md);padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.inf-tip b{display:block;color:var(--ac);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.yt{display:block;text-align:center;padding:13px;border-radius:var(--r-md);background:var(--card-2);border:1px solid var(--line-strong);color:var(--tx);font-weight:700;text-decoration:none}
+.inf-b{flex:none;color:var(--ac);font-size:17px;padding:0 2px}
+.hd2{display:flex;gap:2px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;margin:2px 0 12px;border-radius:var(--r-md);overflow:hidden;background:#000;border:1px solid var(--line-strong)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-th{display:block;width:100%;height:100%;position:absolute;inset:0;text-decoration:none}
+.vid-th img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid-th span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:rgba(0,0,0,.7);border:2px solid #fff;color:#fff;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.vid-note{color:var(--mu-2);font-size:11.5px;text-align:center;margin:-6px 0 12px}
+
 /* Geçmiş ve rozetler */
 .hr{
   display:flex;justify-content:space-between;align-items:center;gap:10px;
@@ -494,6 +612,49 @@ h2{
 .wk-log-hd b{font-size:14px;font-weight:700}
 .wk-log-meta{color:var(--mu);font-size:13px;margin-top:4px}
 .wk-log-meta b{color:var(--tx);font-weight:600}
+
+/* Detay kartı eklemeleri */
+.inf-sr{background:var(--card-2);border:1px solid var(--line-strong);border-radius:var(--r-md);padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.inf-sr b{display:block;color:var(--ac);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.inf-ml{margin:0 0 12px;padding-left:20px;display:grid;gap:5px;font-size:13.5px;color:var(--tx)}
+.inf-ml li::marker{color:var(--red)}
+.inf-p{font-size:13.5px;margin-bottom:12px}
+.inf-warn{background:var(--warn-soft);border:1px solid rgba(251,191,36,.34);border-radius:var(--r-md);padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+.inf-warn b{display:block;color:var(--warn);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.inf-foot{color:var(--mu-2);font-size:11.5px;margin:0 2px 14px;line-height:1.5}
+
+/* Beslenme sekmesi */
+.sx{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+.sx button{padding:11px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--bg-elev);font-weight:700;font-size:14.5px;color:var(--mu)}
+.sx .on{background:var(--ac);border-color:var(--ac);color:var(--ac-ink)}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.fg label,.fl{display:block;font-size:11.5px;font-weight:600;color:var(--mu);line-height:1.25}
+.fg input{margin-top:5px}
+.fsub{color:var(--mu-2);font-size:12px;font-weight:600;margin:6px 2px 8px}
+.fl{margin-top:10px}
+select{
+  display:block;width:100%;margin-top:5px;
+  background:var(--in);border:1px solid var(--line);color:var(--tx);
+  border-radius:var(--r-sm);padding:11px 10px;font:600 14.5px/1.3 inherit;font-family:inherit;outline:0
+}
+select:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+.nc{padding:10px 14px}
+.nsub{color:var(--mu);font-size:12.5px;margin:2px 0 6px;line-height:1.45}
+.nr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}
+.nc>.nr:first-child,.nc>.nsub+.nr{border-top:0}
+.nr>span{color:var(--mu);flex:1 1 52%;min-width:0}
+.nr small{display:block;color:var(--mu-2);font-size:11.5px;line-height:1.35;margin-top:2px;font-weight:500}
+.nr b{flex:0 1 46%;text-align:right;font-weight:700;color:var(--tx);line-height:1.35}
+.nr .bd{margin-left:4px;font-size:11px;padding:3px 8px}
+.big{color:var(--ac);font-size:17px}
+.mbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--in);border:1px solid var(--line);margin:6px 0 8px}
+.mbar i{display:block;height:100%}
+.mleg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mu);margin-bottom:6px}
+.mleg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--c)}
+.ft2{display:grid;grid-template-columns:1fr 38px 34px 34px 34px;gap:4px;font-size:12.5px;padding:7px 0;border-top:1px solid var(--line);align-items:center}
+.ft2:first-child{border-top:0;color:var(--mu-2);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.ft2 span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.ft2 small{display:block;color:var(--mu-2);font-size:11px}
 </style>
 </head>
 <body>
@@ -522,6 +683,7 @@ h2{
   <div class="seg" id="seg">
     <button type="button" data-v="w" class="on">Antrenman</button>
     <button type="button" data-v="h">Geçmiş</button>
+    <button type="button" data-v="n">Beslenme</button>
     <button type="button" data-v="b">Yedek</button>
   </div>
 
@@ -541,8 +703,10 @@ h2{
     <div id="st"></div>
     <div class="sum"><span>Bu günün toplam hacmi</span><b id="total">0 kg</b></div>
     <div id="list"></div>
+    <button type="button" class="pickbtn" id="openPk">＋ Listeden hareket seç</button>
+    <div class="or">Listede yoksa kendin yaz</div>
     <form class="add" id="addf">
-      <input type="text" id="newEx" placeholder="Bu güne yeni hareket ekle" autocomplete="off" enterkeyhint="done">
+      <input type="text" id="newEx" placeholder="Hareket adını yaz" autocomplete="off" enterkeyhint="done">
       <button type="submit">Ekle</button>
     </form>
   </div>
@@ -556,6 +720,11 @@ h2{
     <div id="wkl"></div>
   </div>
 
+  <div id="nv" hidden>
+    <div class="card" id="nform"></div>
+    <div id="nres"></div>
+  </div>
+
   <div id="bv" hidden>
     <h2>Yedekleme</h2>
     <div class="bk">
@@ -564,6 +733,26 @@ h2{
       <button type="button" id="ec">CSV indir</button>
       <label>JSON yedeği geri yükle<input type="file" id="imp" accept=".json,application/json" hidden></label>
     </div>
+  </div>
+</div>
+
+<div id="pk" hidden>
+  <div class="pk-sheet" role="dialog" aria-modal="true" aria-label="Hareket seç">
+    <div class="pk-hd"><b id="pkTitle">Hareket seç</b><button type="button" class="x" id="pkClose" aria-label="Kapat">✕</button></div>
+    <input type="text" class="pk-q" id="pkQ" placeholder="Hareket ara (ör. bench, squat, curl)" autocomplete="off">
+    <div class="pk-chips" id="pkChips"></div>
+    <div class="pk-list" id="pkList"></div>
+    <div class="pk-ft">
+      <div class="pk-note">★ = hipertrofi için kanıtı güçlü (tam açıklık, kas gerilmişken yük) · ⓘ = nasıl yapılır</div>
+      <button type="button" id="pkAdd" disabled>Seçilenleri ekle</button>
+    </div>
+  </div>
+</div>
+
+<div id="inf" hidden>
+  <div class="pk-sheet" role="dialog" aria-modal="true" aria-label="Hareket bilgisi">
+    <div class="pk-hd"><b id="infT"></b><button type="button" class="x" id="infX" aria-label="Kapat">✕</button></div>
+    <div class="inf-body" id="infB"></div>
   </div>
 </div>
 
@@ -600,7 +789,7 @@ function fresh() {
       return id;
     });
   }
-  return {days, names, logs: {}, done: {}, weekly: {}, since: today()};
+  return {days, names, logs: {}, done: {}, weekly: {}, prof: {}, since: today()};
 }
 
 function isOffDay(dow, state) {
@@ -734,6 +923,7 @@ function mig(d) {
   }
   d.done = typeof d.done === 'object' && d.done ? d.done : {};
   d.weekly = typeof d.weekly === 'object' && d.weekly ? d.weekly : {};
+  d.prof = typeof d.prof === 'object' && d.prof ? d.prof : {};
   d.since = d.since || Object.keys(d.logs).sort()[0] || today();
   return d;
 }
@@ -817,6 +1007,7 @@ function render() {
   if ($('#wv')) $('#wv').hidden = view !== 'w';
   if ($('#hv')) $('#hv').hidden = view !== 'h';
   if ($('#bv')) $('#bv').hidden = view !== 'b';
+  if ($('#nv')) $('#nv').hidden = view !== 'n';
 
   const tdDow = new Date().getDay();
   const tdOff = isOffDay(tdDow, S);
@@ -827,6 +1018,7 @@ function render() {
   }
 
   if (view === 'h') return hist();
+  if (view === 'n') return nutri();
   if (view !== 'w') return;
 
   const D = S.days[day];
@@ -879,13 +1071,13 @@ function render() {
         : 'İlk kez, henüz kayıt yok';
       const pv = L && S.logs[L.d] && S.logs[L.d][id] ? vol(S.logs[L.d][id]) : 0;
       return `<div class="card" data-id="${id}" data-pv="${pv}">
-        <div class="ch"><b>${esc(S.names[id] || 'Hareket')}</b><button type="button" class="x" data-a="del" aria-label="Hareketi sil">✕</button></div>
+        <div class="ch"><b>${esc(S.names[id] || 'Hareket')}</b><span class="hd2"><button type="button" class="x" data-a="info" aria-label="Nasıl yapılır">ⓘ</button><button type="button" class="x" data-a="del" aria-label="Hareketi sil">✕</button></span></div>
         <div class="last">${lt}</div>
         <div class="cap"><span>Set</span><span>Kg</span><span>Tekrar</span><span></span></div>
         ${a.map((s, i) => rowH(s, i, L)).join('')}
         <div class="ft"><span>Hacim <b class="v">0 kg</b></span><span>1RM <b class="m">–</b></span><span class="dl"></span><button type="button" class="as" data-a="as">+ Set</button></div>
       </div>`;
-    }).join('') : '<div class="sub" style="text-align:center;padding:22px">Bu gün boş (Off day). Üstten antrenman adı yazıp aşağıdan hareket ekleyebilirsiniz.</div>';
+    }).join('') : '<div class="sub" style="text-align:center;padding:22px">Bu gün boş (Off day). Aşağıdan listeden hareket seçerek ya da kendin yazarak antrenman oluşturabilirsin.</div>';
   }
 
   upd();
@@ -1153,6 +1345,304 @@ function hist() {
   if ($('#wkl')) $('#wkl').innerHTML = savedWeeksHTML();
 }
 
+/* ===== Beslenme ve Vücut Analizi ===== */
+const PF = {sex: 'm', age: '', h: '', w: '', waist: '', neck: '', hip: '', act: '1.55', goal: 'maintain', meals: '4'};
+const ACTS = [['1.2', 'Hareketsiz (masa başı, antrenman yok)'], ['1.375', 'Hafif aktif (haftada 1–3 antrenman)'], ['1.55', 'Orta aktif (haftada 3–5 antrenman)'], ['1.725', 'Çok aktif (haftada 6–7 antrenman)'], ['1.9', 'Ekstra aktif (günde 2 antrenman / ağır fiziksel iş)']];
+const GOALS = [['lose', 'Yağ yak (≈ −%20 kalori)'], ['lose_mild', 'Yavaş yağ yak (≈ −%10)'], ['maintain', 'Kiloyu koru'], ['gain_lean', 'Yavaş kas kazan (≈ +%5)'], ['gain', 'Kas kazan (≈ +%10)']];
+const GADJ = {lose: -0.20, lose_mild: -0.10, maintain: 0, gain_lean: 0.05, gain: 0.10};
+const GPRO = {lose: 2.0, lose_mild: 1.8, maintain: 1.6, gain_lean: 1.8, gain: 1.8};
+const GRATE = {
+  lose: ['haftada vücut ağırlığının %0,5–1\'i', 0.005, 0.01, -1],
+  lose_mild: ['haftada vücut ağırlığının %0,25–0,5\'i', 0.0025, 0.005, -1],
+  maintain: ['kilo sabit (±%0,5 dalgalanma normal)', 0, 0, 0],
+  gain_lean: ['haftada vücut ağırlığının %0,1–0,25\'i', 0.001, 0.0025, 1],
+  gain: ['haftada vücut ağırlığının %0,25–0,5\'i', 0.0025, 0.005, 1]
+};
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : NaN; };
+const r0 = n => Math.round(n).toLocaleString('tr-TR');
+
+function prof() { return (S.prof = Object.assign({}, PF, S.prof || {})); }
+
+function nForm() {
+  const p = prof();
+  const opt = (arr, cur) => arr.map(([v, l]) => `<option value="${v}"${String(cur) === v ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  $('#nform').innerHTML = `
+    <div class="cmp-top"><b>Profilin</b><span class="sub">Sonuçlar anlık hesaplanır</span></div>
+    <div class="sx" id="sx">
+      <button type="button" data-sx="m" class="${p.sex === 'm' ? 'on' : ''}">Erkek</button>
+      <button type="button" data-sx="f" class="${p.sex === 'f' ? 'on' : ''}">Kadın</button>
+    </div>
+    <div class="fg">
+      <label>Yaş<input type="text" inputmode="numeric" data-p="age" value="${esc(p.age)}" placeholder="25" autocomplete="off"></label>
+      <label>Boy (cm)<input type="text" inputmode="decimal" data-p="h" value="${esc(p.h)}" placeholder="175" autocomplete="off"></label>
+      <label>Kilo (kg)<input type="text" inputmode="decimal" data-p="w" value="${esc(p.w)}" placeholder="75" autocomplete="off"></label>
+    </div>
+    <div class="fsub">İsteğe bağlı ölçüler: yağ oranı ve bel riski için (cm)</div>
+    <div class="fg">
+      <label>Bel (göbek hizası)<input type="text" inputmode="decimal" data-p="waist" value="${esc(p.waist)}" placeholder="–" autocomplete="off"></label>
+      <label>Boyun<input type="text" inputmode="decimal" data-p="neck" value="${esc(p.neck)}" placeholder="–" autocomplete="off"></label>
+      <label>Kalça (kadınlar için)<input type="text" inputmode="decimal" data-p="hip" value="${esc(p.hip)}" placeholder="–" autocomplete="off"></label>
+    </div>
+    <label class="fl">Aktivite düzeyi<select data-p="act">${opt(ACTS, p.act)}</select></label>
+    <label class="fl">Hedef<select data-p="goal">${opt(GOALS, p.goal)}</select></label>
+    <label class="fl">Günlük öğün sayısı<select data-p="meals">${opt([['3', '3 öğün'], ['4', '4 öğün'], ['5', '5 öğün'], ['6', '6 öğün']], p.meals)}</select></label>`;
+}
+
+function nRow(l, v, hint) {
+  return `<div class="nr"><span>${l}${hint ? `<small>${hint}</small>` : ''}</span><b>${v}</b></div>`;
+}
+function nCard(title, intro, rows) {
+  return `<h2>${title}</h2><div class="card nc">${intro ? `<div class="nsub">${intro}</div>` : ''}${rows}</div>`;
+}
+const bdg = (c, t) => `<span class="bd ${c}">${t}</span>`;
+function bfCat(bf, male) {
+  const t = male ? [[6, 'Temel yağ'], [14, 'Atletik'], [18, 'Fit'], [25, 'Ortalama']] : [[14, 'Temel yağ'], [21, 'Atletik'], [25, 'Fit'], [32, 'Ortalama']];
+  for (const [m, l] of t) if (bf < m) return l;
+  return 'Obezite aralığı';
+}
+
+function nCalc() {
+  const p = prof(), out = $('#nres');
+  if (!out) return;
+  const A = num(p.age), H = num(p.h), W = num(p.w);
+  if (!(A > 0 && H > 0 && W > 0)) {
+    out.innerHTML = '<div class="sub" style="text-align:center;padding:20px">Yaş, boy ve kiloyu girince sonuçlar burada görünür.</div>';
+    return;
+  }
+  if (A < 18) {
+    out.innerHTML = '<div class="inf-warn" style="margin-top:12px"><b>18 yaş altı</b>Bu hesaplamalar yetişkinler için geçerlidir. Büyüme çağında BKİ persentil eğrileriyle yorumlanır ve kalori/besin ihtiyacı büyüme hızına göre değişir. Doktor veya diyetisyenle çalış.</div>';
+    return;
+  }
+  if (A > 100 || H < 120 || H > 230 || W < 30 || W > 300) {
+    out.innerHTML = '<div class="inf-warn" style="margin-top:12px"><b>Değerleri kontrol et</b>Yaş (18–100), boy (120–230 cm) ve kilo (30–300 kg) aralığında olmalı.</div>';
+    return;
+  }
+
+  const male = p.sex === 'm';
+  const hm = H / 100;
+  const bmi = W / (hm * hm);
+  const bmiCls = bmi < 18.5 ? ['wait', 'Zayıf'] : bmi < 25 ? ['done', 'Normal'] : bmi < 30 ? ['wait', 'Fazla kilolu'] : ['skip', 'Obezite'];
+  const wLo = 18.5 * hm * hm, wHi = 24.9 * hm * hm;
+
+  /* İdeal kilo formülleri */
+  const over = Math.max(0, H / 2.54 - 60);
+  const devine = (male ? 50 : 45.5) + 2.3 * over;
+  const robinson = (male ? 52 : 49) + (male ? 1.9 : 1.7) * over;
+  const miller = (male ? 56.2 : 53.1) + (male ? 1.41 : 1.36) * over;
+  const hamwi = (male ? 48 : 45.5) + (male ? 2.7 : 2.2) * over;
+
+  /* Bazal metabolizma */
+  const mifflin = 10 * W + 6.25 * H - 5 * A + (male ? 5 : -161);
+  const hb = male ? 88.362 + 13.397 * W + 4.799 * H - 5.677 * A : 447.593 + 9.247 * W + 3.098 * H - 4.330 * A;
+
+  /* Vücut yağı */
+  const waist = num(p.waist), neck = num(p.neck), hip = num(p.hip);
+  let navy = NaN;
+  if (male && waist > neck && neck > 0) navy = 495 / (1.0324 - 0.19077 * Math.log10(waist - neck) + 0.15456 * Math.log10(H)) - 450;
+  if (!male && waist > 0 && neck > 0 && hip > 0 && waist + hip > neck) navy = 495 / (1.29579 - 0.35004 * Math.log10(waist + hip - neck) + 0.22100 * Math.log10(H)) - 450;
+  const deur = 1.20 * bmi + 0.23 * A - 10.8 * (male ? 1 : 0) - 5.4;
+  const hasNavy = isFinite(navy) && navy > 2 && navy < 60;
+  const bf = hasNavy ? navy : deur;
+  const bfSrc = hasNavy ? 'ABD Donanması ölçü yöntemi' : 'Deurenberg BKİ formülü (kaba tahmin)';
+  const ffm = W * (1 - bf / 100);
+  const fm = W - ffm;
+  const ffmi = ffm / (hm * hm);
+  const ffmiN = ffmi + 6.1 * (1.8 - hm);
+  const katch = 370 + 21.6 * ffm;
+
+  /* Enerji */
+  const act = num(p.act) || 1.55;
+  const tdee = mifflin * act;
+  const g = p.goal in GADJ ? p.goal : 'maintain';
+  const target = Math.round(tdee * (1 + GADJ[g]));
+  const floor = male ? 1500 : 1200;
+
+  /* Makrolar (obezitede düzeltilmiş ağırlık) */
+  const ibw = devine;
+  const refW = bmi >= 30 ? ibw + 0.4 * (W - ibw) : W;
+  const gpk = GPRO[g];
+  const proG = Math.round(refW * gpk);
+  const fatG = Math.round(target * 0.25 / 9);
+  const carbG = Math.max(0, Math.round((target - proG * 4 - fatG * 9) / 4));
+  const tot = Math.max(1, proG * 4 + fatG * 9 + carbG * 4);
+  const pp = Math.round(proG * 4 / tot * 100), fp = Math.round(fatG * 9 / tot * 100), cp = 100 - pp - fp;
+  const meals = Math.max(1, num(p.meals) || 4);
+  const perMealPro = Math.round(proG / meals);
+  const mealCap = Math.round(refW * 0.4);
+
+  /* Hız */
+  const rate = GRATE[g];
+  const rLo = W * rate[1], rHi = W * rate[2];
+  const rateTxt = g === 'maintain' ? rate[0] : `${rate[0]} (≈ ${f1(rLo)}–${f1(rHi)} kg/hafta)`;
+
+  /* Kalp atış hızı */
+  const hrMax = Math.round(208 - 0.7 * A);
+
+  /* Mikrobesinler (IOM/NASEM DRI) */
+  const old = A > 50;
+  const calcium = (!male && A > 50) || (male && A > 70) ? 1200 : 1000;
+  const vitD = A > 70 ? '20 µg (800 IU)' : '15 µg (600 IU)';
+  const iron = male ? 8 : (A <= 50 ? 18 : 8);
+  const mag = male ? (A <= 30 ? 400 : 420) : (A <= 30 ? 310 : 320);
+  const zinc = male ? 11 : 8;
+  const fiberAI = male ? (A <= 50 ? 38 : 30) : (A <= 50 ? 25 : 21);
+  const fiberCal = Math.round(14 * Math.max(target, 1) / 1000);
+  const water = male ? 2.5 : 2.0;
+
+  /* Uyarılar */
+  const warns = [];
+  if (target < floor) warns.push(`Hedef kalori ${floor} kcal'nin altında çıktı. Uzun süre bu kadar düşük kalori önerilmez; hedefi hafiflet veya profesyonel destek al.`);
+  if (bmi < 18.5 && (g === 'lose' || g === 'lose_mild')) warns.push('BKİ zayıf aralığında; yağ yakma hedefi uygun olmayabilir. Hedefi "kiloyu koru" veya "kas kazan" yap.');
+  if (bmi >= 30) warns.push('BKİ ≥ 30: Protein hedefi vücut ağırlığın yerine düzeltilmiş ağırlık (ideal kilo + %40 fark) üzerinden hesaplandı. Kilo yönetiminde bir hekim/diyetisyenle çalışmak daha güvenlidir.');
+  if (hasNavy === false && (waist > 0 || neck > 0 || hip > 0)) warns.push(male ? 'Yağ oranı ölçü yöntemi için bel ve boyun çevresini gir (bel > boyun olmalı).' : 'Yağ oranı ölçü yöntemi için bel, boyun ve kalça çevresini gir.');
+
+  /* ---- Kartlar ---- */
+  let h = '';
+  if (warns.length) h += `<div class="inf-warn" style="margin-top:12px"><b>Uyarı</b>${warns.map(esc).join('<br><br>')}</div>`;
+
+  /* 1) Vücut ölçüleri */
+  let body = '';
+  body += nRow('Vücut kitle indeksi (BKİ)', `${f1(bmi)} kg/m² ${bdg(bmiCls[0], bmiCls[1])}`, 'DSÖ: <18,5 zayıf · 18,5–24,9 normal · 25–29,9 fazla kilolu · ≥30 obezite');
+  body += nRow('Sağlıklı kilo aralığı', `${f1(wLo)} – ${f1(wHi)} kg`, 'Boyuna göre BKİ 18,5–24,9');
+  const diff = W > wHi ? `+${f1(W - wHi)} kg (üst sınırın üstünde)` : W < wLo ? `−${f1(wLo - W)} kg (alt sınırın altında)` : 'Aralığın içinde';
+  body += nRow('Mevcut kiloya göre', diff);
+  body += nRow('İdeal kilo formülleri', `${f1(Math.min(devine, robinson, miller, hamwi))} – ${f1(Math.max(devine, robinson, miller, hamwi))} kg`, `Devine ${f1(devine)} · Robinson ${f1(robinson)} · Miller ${f1(miller)} · Hamwi ${f1(hamwi)} kg`);
+  body += nRow('Tahmini vücut yağı', `%${f1(bf)} ${bdg('wait', bfCat(bf, male))}`, bfSrc + ' · ACE sınıflaması');
+  if (hasNavy) body += nRow('Deurenberg tahmini (karşılaştırma)', `%${f1(deur)}`, 'Yalnızca yaş, cinsiyet ve BKİ kullanır');
+  body += nRow('Yağsız kütle / yağ kütlesi', `${f1(ffm)} kg / ${f1(fm)} kg`);
+  body += nRow('Yağsız kütle indeksi (FFMI)', `${f1(ffmi)} · normalize ${f1(ffmiN)}`, 'Normalize FFMI ~25 üstü, doğal sporcularda nadirdir; bu eşik tartışmalıdır (Kouri ve ark., 1995)');
+  if (waist > 0) {
+    const whtr = waist / H;
+    const whtrCls = whtr < 0.4 ? ['wait', 'Düşük'] : whtr < 0.5 ? ['done', 'Sağlıklı'] : whtr < 0.6 ? ['wait', 'Risk artmış'] : ['skip', 'Yüksek risk'];
+    body += nRow('Bel/boy oranı', `${(Math.round(whtr * 100) / 100).toLocaleString('tr-TR')} ${bdg(whtrCls[0], whtrCls[1])}`, '<0,5 hedef; ≥0,5 kardiyometabolik risk artar (NICE)');
+    const lo = male ? 94 : 80, hi = male ? 102 : 88;
+    const wcCls = waist >= hi ? ['skip', 'Çok yüksek risk'] : waist >= lo ? ['wait', 'Artmış risk'] : ['done', 'Düşük risk'];
+    body += nRow('Bel çevresi', `${f1(waist)} cm ${bdg(wcCls[0], wcCls[1])}`, `DSÖ: ${male ? 'erkek ≥94 artmış, ≥102 çok yüksek' : 'kadın ≥80 artmış, ≥88 çok yüksek'}`);
+  }
+  if (waist > 0 && hip > 0) {
+    const whr = waist / hip, lim = male ? 0.90 : 0.85;
+    body += nRow('Bel/kalça oranı', `${(Math.round(whr * 100) / 100).toLocaleString('tr-TR')} ${bdg(whr > lim ? 'skip' : 'done', whr > lim ? 'Yüksek' : 'Normal')}`, `DSÖ karın obezitesi eşiği: ${male ? '>0,90 erkek' : '>0,85 kadın'}`);
+  }
+  h += nCard('Vücut ölçüleri', 'BKİ yüksek kas kütlesinde yanıltıcı olabilir. Yağ oranı bir tahmindir; ölçüm hatası ±3–4 puan olabilir.', body);
+
+  /* 2) Enerji */
+  let en = '';
+  en += nRow('Bazal metabolizma (Mifflin–St Jeor)', `${r0(mifflin)} kcal`, 'Dinlenirken günlük harcama; yetişkinlerde en doğru tahminlerden');
+  en += nRow('Harris–Benedict (revize)', `${r0(hb)} kcal`, 'Roza & Shizgal, 1984');
+  if (hasNavy) en += nRow('Katch–McArdle', `${r0(katch)} kcal`, 'Yağsız kütleye göre (ölçüm yöntemine dayalı)');
+  en += nRow('Aktivite çarpanı', `× ${act}`);
+  en += nRow('Günlük toplam harcama (TDEE)', `${r0(tdee)} kcal`, 'Kilonu korumak için tahmini ihtiyaç');
+  en += nRow('Hedef kalori', `<span class="big">${r0(target)} kcal</span>`, GOALS.find(x => x[0] === g)[1]);
+  en += nRow('Önerilen değişim hızı', rateTxt, 'Pratik kılavuz: hızlı kayıp kas kaybı ve performans düşüşü riskini artırır');
+  h += nCard('Enerji ihtiyacı', 'Tahminlerdir; 2–3 hafta kilo takibiyle kendi harcamana göre ±100–200 kcal ayar yap.', en);
+
+  /* 3) Makrolar */
+  let mc = '';
+  mc += `<div class="mbar"><i style="width:${pp}%;background:var(--ac)"></i><i style="width:${cp}%;background:var(--warn)"></i><i style="width:${fp}%;background:var(--ok)"></i></div><div class="mleg"><span style="--c:var(--ac)">Protein %${pp}</span><span style="--c:var(--warn)">Karbonhidrat %${cp}</span><span style="--c:var(--ok)">Yağ %${fp}</span></div>`;
+  mc += nRow('Protein', `${proG} g`, `${f1(gpk)} g/kg${bmi >= 30 ? ' (düzeltilmiş ağırlık)' : ''} · kanıt: 1,6 g/kg'dan sonra ek kazanç azalır (Morton ve ark., 2018); açıkta 1,8–2,4 g/kg savunulur`);
+  mc += nRow('Karbonhidrat', `${carbG} g`, `≈ ${f1(carbG / W)} g/kg · antrenman performansı için önemli (ACSM)`);
+  mc += nRow('Yağ', `${fatG} g`, 'Enerjinin ~%25\'i · asgari %20 önerilir');
+  mc += nRow('Lif', `${fiberCal} g`, `14 g/1000 kcal (IOM) · yaş/cinsiyete göre yeterli alım (AI): ${fiberAI} g`);
+  mc += nRow('Öğün başına protein', `~${perMealPro} g × ${meals} öğün`, `Öğün başına ~0,25–0,4 g/kg (≈ ${Math.round(refW * 0.25)}–${mealCap} g) yeterli; protein ≥3–4 öğüne yayılırsa avantajlıdır (Schoenfeld & Aragon, 2018)`);
+  mc += nRow('Öğün başına kalori', `~${r0(target / meals)} kcal`);
+  h += nCard('Makro besinler', 'Protein vücut ağırlığına, yağ toplam kaloriye göre; kalan kalori karbonhidrata verildi.', mc);
+
+  /* 4) Su ve kalp */
+  let wt = '';
+  wt += nRow('Toplam su (içecek + besin)', `${water.toFixed(1).replace('.', ',')} L/gün`, 'EFSA yeterli alım; yaklaşık %20 besinlerden gelir (içecekten ~' + (water * 0.8).toFixed(1).replace('.', ',') + ' L)');
+  wt += nRow('Antrenman eki', '+0,4–0,8 L/saat', 'Terleme kaybına göre; idrar rengi açık sarıysa yeterlidir (ACSM)');
+  wt += nRow('Maksimum kalp atışı (tahmini)', `${hrMax} atım/dk`, 'Tanaka: 208 − 0,7 × yaş');
+  wt += nRow('Orta şiddet (%64–76)', `${Math.round(hrMax * 0.64)}–${Math.round(hrMax * 0.76)} atım/dk`, 'ACSM kardiyo şiddet sınıfı');
+  wt += nRow('Yüksek şiddet (%77–95)', `${Math.round(hrMax * 0.77)}–${Math.round(hrMax * 0.95)} atım/dk`);
+  wt += nRow('Uyku', '≥7 saat/gün', 'Yetişkinler için AASM/SRS konsensüsü; toparlanma ve kas gelişimi için kritik');
+  h += nCard('Su, kalp ve uyku', '', wt);
+
+  /* 5) Mikrobesinler */
+  let mi = '';
+  mi += nRow('Kalsiyum', `${calcium} mg`);
+  mi += nRow('D vitamini', vitD, 'Kan düzeyi düşükse hekimle doz belirle');
+  mi += nRow('Demir', `${iron} mg`, !male && A <= 50 ? 'Adet kaybı nedeniyle daha yüksek' : '');
+  mi += nRow('Magnezyum', `${mag} mg`);
+  mi += nRow('Çinko', `${zinc} mg`);
+  mi += nRow('Potasyum', `${male ? 3400 : 2600} mg`, 'NASEM 2019 yeterli alım');
+  mi += nRow('Sodyum', '< 2000 mg (< 5 g tuz)', 'DSÖ önerisi; terleme çoksa ihtiyaç artabilir');
+  mi += nRow('A vitamini', `${male ? 900 : 700} µg RAE`);
+  mi += nRow('C vitamini', `${male ? 90 : 75} mg`);
+  mi += nRow('E vitamini', '15 mg');
+  mi += nRow('K vitamini', `${male ? 120 : 90} µg`);
+  mi += nRow('B12 vitamini', '2,4 µg', 'Vegan beslenmede takviye gerekir');
+  mi += nRow('Folat', '400 µg DFE');
+  mi += nRow('Omega-3', `ALA ${male ? '1,6' : '1,1'} g · EPA+DHA 250–500 mg`, 'Haftada 1–2 porsiyon yağlı balık');
+  h += nCard('Vitamin ve mineraller (RDA/AI)', 'ABD IOM/NASEM referans alım değerleridir ve sağlıklı yetişkinler içindir. Hamilelik, emzirme, hastalık veya ilaç kullanımında değişir.', mi);
+
+  /* 6) Takviyeler */
+  const cafLo = Math.round(W * 3), cafHi = Math.round(W * 6);
+  let sp = '';
+  sp += nRow('Kreatin monohidrat', '3–5 g/gün', 'Kuvvet ve kas kütlesi için en kanıtlı takviye (ISSN, 2017); böbrek hastalığında hekime danış');
+  sp += nRow('Kafein (isteğe bağlı)', `${cafLo}–${cafHi} mg`, `Antrenmandan 30–60 dk önce, 3–6 mg/kg (ISSN, 2021); günlük üst sınır 400 mg (EFSA)`);
+  sp += nRow('Protein tozu', `${Math.round(perMealPro * 0.8)}–${perMealPro} g protein/öğün`, 'Yalnızca yiyeceklerle hedefe ulaşamıyorsan pratik bir kaynak');
+  sp += nRow('D vitamini / balık yağı / demir', 'Kan testine göre', 'Eksikliği doğrulanmadıysa rutin olarak gerekmez');
+  h += nCard('Takviyeler', 'Takviyeler dengeli beslenmenin yerine geçmez.', sp);
+
+  /* 7) Besin tablosu */
+  const foods = [
+    ['Pişmiş tavuk göğsü', '100 g', 165, 31, 0, 3.6],
+    ['Yumurta (büyük)', '1 adet', 72, 6.3, 0.4, 4.8],
+    ['Ton balığı (suda)', '100 g', 116, 26, 0, 1],
+    ['Yağsız Yunan yoğurdu', '100 g', 59, 10, 3.6, 0.4],
+    ['Pişmiş mercimek', '100 g', 116, 9, 20, 0.4],
+    ['Pişmiş beyaz pirinç', '100 g', 130, 2.7, 28, 0.3],
+    ['Yulaf (kuru)', '100 g', 389, 16.9, 66, 6.9],
+    ['Haşlanmış patates', '100 g', 87, 1.9, 20, 0.1],
+    ['Muz (orta)', '1 adet', 105, 1.3, 27, 0.4],
+    ['Zeytinyağı', '1 yemek kaşığı', 119, 0, 0, 13.5],
+    ['Badem', '28 g', 164, 6, 6, 14]
+  ];
+  h += `<h2>Yaklaşık besin değerleri (USDA)</h2><div class="card nc"><div class="ft2"><span>Besin</span><span>kcal</span><span>P</span><span>K</span><span>Y</span></div>${foods.map(f => `<div class="ft2 r"><span>${f[0]}<small>${f[1]}</small></span><span>${f[2]}</span><span>${f[3]}</span><span>${f[4]}</span><span>${f[5]}</span></div>`).join('')}<div class="nsub" style="margin:8px 0 0">P: protein, K: karbonhidrat, Y: yağ (g). Değerler yaklaşıktır ve pişirme yöntemine göre değişir.</div></div>`;
+
+  /* 8) Kaynaklar */
+  h += `<h2>Yöntemler ve kaynaklar</h2><div class="card nc"><div class="nsub" style="margin:0;line-height:1.6">
+    BMR: Mifflin ve ark., Am J Clin Nutr 1990 · Roza & Shizgal, 1984 · Katch–McArdle.<br>
+    BKİ ve bel ölçüleri: DSÖ (2000, 2008). Bel/boy: NICE.<br>
+    Vücut yağı: Hodgdon & Beckett (ABD Donanması) ve Deurenberg ve ark., 1991; kategoriler ACE.<br>
+    Protein: Morton ve ark., Br J Sports Med 2018; Schoenfeld & Aragon, 2018.<br>
+    Antrenman hacmi: Schoenfeld ve ark., 2017.<br>
+    Mikrobesinler: IOM/NASEM DRI; su: EFSA 2010; kalp atışı: Tanaka 2001; ACSM; ISSN pozisyon bildirileri.<br><br>
+    Bu bölüm bilgilendirme amaçlıdır, tıbbi tavsiye değildir. Hamilelik, emzirme, kronik hastalık, yeme bozukluğu geçmişi veya ilaç kullanımında doktor ya da diyetisyene danış.</div></div>`;
+
+  out.innerHTML = h;
+}
+
+function nutri() {
+  if ($('#nform') && !$('#nform').dataset.ok) { nForm(); $('#nform').dataset.ok = '1'; }
+  nCalc();
+}
+
+if ($('#nform')) {
+  $('#nform').addEventListener('input', e => {
+    const k = e.target.dataset.p;
+    if (!k || e.target.tagName === 'SELECT') return;
+    prof()[k] = e.target.value.replace(',', '.');
+    save();
+    nCalc();
+  });
+  $('#nform').addEventListener('change', e => {
+    const k = e.target.dataset.p;
+    if (!k || e.target.tagName !== 'SELECT') return;
+    prof()[k] = e.target.value;
+    save();
+    nCalc();
+  });
+  $('#nform').addEventListener('click', e => {
+    const b = e.target.closest('[data-sx]');
+    if (!b) return;
+    prof().sex = b.dataset.sx;
+    save();
+    nForm();
+    nCalc();
+  });
+}
+
 /* Olaylar */
 if ($('#intro')) {
   $('#intro').onclick = e => {
@@ -1233,6 +1723,7 @@ if ($('#list')) {
     if (!card || !card.dataset.id) return;
     const id = card.dataset.id;
     const a = b.dataset.a;
+    if (a === 'info') { infoByName(S.names[id]); return; }
     if (a === 'as') {
       const s = sets(id);
       const p = s[s.length - 1] || {k: '', r: ''};
@@ -1266,6 +1757,338 @@ if ($('#addf')) {
     render();
   });
 }
+
+
+const norm = t => String(t || '').trim().toLocaleLowerCase('tr-TR');
+let pkReg = 'all', pkSel = new Set();
+
+/* Hipertrofi odaklı hareket kütüphanesi: [ad, ekipman, ★, ana kas, yardımcı, adımlar(|), not] */
+const LIB = [
+  {r: "Göğüs", e: [
+    ["Incline Dumbbell Press (Eğimli)", "Dumbbell", 1, "ch", "sh,tri", "Sehpayı ~30° eğ, sırtı yasla, dumbbell'ları omuz üstünde tut|Dirsekler gövdeden ~45°, 2-3 sn'de göğüs kenarına in|Göğsü sıkarak it, dirsekleri tam kilitleme", "Geniş açıklıkta, göğüs gerilmişken yüklenir; 30° eğim üst göğüs için yeterli.", "sh5ZsRpEZCw"],
+    ["Dumbbell Bench Press", "Dumbbell", 1, "ch", "sh,tri", "Düz sehpada sırtı hafif kavisli yasla, ayaklar yerde|Dumbbell'ları göğüs kenarına kontrollü indir|Göğüs merkezine doğru it", "Alt pozisyonda tam gerilim sağlar, bar'a göre daha geniş hareket yolu verir.", "bVCsBdAv8SQ"],
+    ["Chest Press Makinesi", "Makine", 1, "ch", "sh,tri", "Tutamaklar göğüs hizasında otur, sırt yaslı|Omuzlar geri-aşağı, göğsü sıkarak it|Yavaşça başlangıca dön", "Denge gerektirmez; tükenmeye yakın (1-3 tekrar kala) çalışmak kolaylaşır.", "pLofEAcfsO8"],
+    ["Cable Crossover", "Kablo", 1, "ch", "sh", "Makaralar omuz altı hizasında, bir adım öne çık|Kollar hafif bükülü, göğüs önünde birleştir|Göğüs gerilene kadar kontrollü aç", "Tüm hareket boyunca sabit yük; gerilmiş pozisyonda yükleme hipertrofiyi destekler.", "50BDseX8lTY"]
+  ]},
+  {r: "Sırt", e: [
+    ["Lat Pulldown", "Kablo", 1, "lat", "bi,fa", "Dizleri pede sabitle, geniş tutuşla çubuğu al|Göğüs hafif önde, dirsekleri aşağı çekerek çubuğu üst göğse indir|Kolları tam uzatana kadar yavaş bırak", "Üstte tam uzanış (lat gerilir) ve gövde sallamadan çekiş şart.", "rpkWBC1gCcE"],
+    ["Barfiks (Pull-up)", "Vücut ağırlığı", 1, "lat", "bi,fa,tr", "Kollar tam uzun asıl, omuz genişliğinden biraz geniş tut|Göğsü çubuğa çek, dirsekleri aşağı sür|Tam uzanışa yavaşça in", "Güçlüyse ağırlık ekle, zorsa yardımlı makine/lastik kullan; tam açıklık korunmalı.", "NIDEQeDydeU"],
+    ["Chest Supported Row", "Makine", 1, "lat,tr", "bi,sh", "Göğsü pede yasla, tutamakları kavra|Kürekleri birleştirerek dirsekleri geriye çek|Kontrollü ileri uzan, sırtta gerilim hisset", "Bel yükü ve hile azalır; sırt kasları tükenmeye yaklaşabilir.", "Y8yIJvSEB3U"],
+    ["Seated Cable Row (Oturarak Kürek)", "Kablo", 1, "lat,tr", "bi", "Dizler hafif bükülü, sırt dik|Tutamağı karnına çek, kürekleri sık|Gövdeyi sallamadan kolları uzat, sırtı gerdir", "İleri uzanışta tam gerilim; sabit kablo yükü.", "iitCIXBgDCE"]
+  ]},
+  {r: "Omuz", e: [
+    ["Lateral Raise (Yan Omuz)", "Dumbbell", 1, "sh", "tr", "Dirsek hafif bükülü, gövde sabit|Kolları omuz hizasına yana kaldır|2 sn'de kontrollü indir", "Yan omuz için en doğrudan hareket; hafif yük, yüksek tekrar etkili.", "nnH63icHYXY"],
+    ["Cable Lateral Raise", "Kablo", 1, "sh", "tr", "Kablo yanında, uzak elinle kolu al|Omuz hizasına kaldır|Yavaş indir", "Alt pozisyonda da gerilim verir; dumbbell'da bu kısım yüksüzdür.", "zpbm-xRHB6k"],
+    ["Dumbbell Shoulder Press", "Dumbbell", 1, "sh", "tri", "Dik sehpada dumbbell'ları omuz hizasında tut|Başın üstüne it|Kulak hizasına kadar kontrollü indir", "Ön ve yan omuz için temel itiş; tam hareket açıklığı koru.", "0FuzhFsGgSI"],
+    ["Reverse Pec Deck (Arka Omuz)", "Makine", 1, "sh", "tr", "Göğsü pede yasla, tutamakları kavra|Kolları yana-geriye aç, omuz arkasını sık|Kontrollü dön", "Arka omuz itişlerde az çalışır; ayrıca hedeflemek gerekir.", "v0rJuhEa59c"]
+  ]},
+  {r: "Ön Kol", e: [
+    ["Incline Dumbbell Curl", "Dumbbell", 1, "bi", "fa", "45-60° eğimli sehpaya yaslan, kollar geride sarkık|Dirsekleri sabit kıvır|Tam uzanana kadar yavaş indir", "Kol gövdenin gerisinde: biseps gerilmişken yüklenir, hipertrofi için avantajlı.", "Q1hoWbxeFLs"],
+    ["Preacher Curl (Scott)", "Barbell", 1, "bi", "fa", "Dirsekleri pede yasla|Barı omuza doğru kıvır|Kolları yavaş uzat", "Hareketi sabitler, alt pozisyon gerilimi yüksek.", "jilTTmyEoYY"],
+    ["Hammer Curl", "Dumbbell", 0, "bi", "fa", "Avuçlar birbirine dönük dumbbell tut|Dirsek sabit, omuza kıvır|Kontrollü indir", "Brachialis ve ön kol kaslarını da çalıştırır.", "4BRAf2BajWw"]
+  ]},
+  {r: "Arka Kol", e: [
+    ["Overhead Triceps Extension", "Dumbbell", 1, "tri", "", "Dumbbell'ı iki elle başın arkasına indir|Dirsekleri sabit tutup yukarı uzat|Yavaşça tam gerilime in", "Uzun başı gerilmişken çalıştırır; karşılaştırmalarda pushdown'a göre daha fazla triseps büyümesi bildirilmiştir.", "opAqldj0s1o"],
+    ["Skull Crusher (Lying Triceps Extension)", "Barbell", 1, "tri", "", "Sırtüstü uzan, bar kollar üstünde|Sadece dirsekleri bükerek barı alna/kafa arkasına indir|Triseps ile uzat", "Barı kafa arkasına indirmek gerilimi artırır.", "P4FQM-byKeY"],
+    ["Triceps Pushdown (Halat)", "Kablo", 0, "tri", "", "Dirsekler gövdede, halatı tut|Aşağı uzat, sonda halatı aç|Kontrollü yukarı çık", "Eklemleri yormadan yüksek tekrar için uygun.", "d-ySLTHUgQA"]
+  ]},
+  {r: "Bacak", e: [
+    ["Hack Squat", "Makine", 1, "qu", "gl", "Omuzlar pedde, ayaklar platformda hafif önde|Dizler ayak yönünde, derine in|Ayak ortasından it", "Destekli ve sabit: quads'ı derin açıda tükenmeye yaklaştırmak kolay.", "h8Jf1otG_Sw"],
+    ["Leg Press", "Makine", 1, "qu", "gl,ha", "Sırt yaslı, ayaklar omuz genişliğinde|Dizler göğse yaklaşana dek in (kalça kalkmasın)|Topuklardan it, dizleri kilitleme", "Derin açıklık quads ve kalçayı birlikte yükler.", "tRV9hBDT3us"],
+    ["Leg Extension", "Makine", 1, "qu", "", "Sırt yaslı, ped bileklerin üstünde|Bacağı uzat, üstte quads'ı sık|Yavaş indir", "Rectus femoris'i izole eder; sırtı geriye yaslamak onu daha çok gerer.", "ljO4jkwv8wQ"],
+    ["Bulgarian Split Squat", "Dumbbell", 1, "qu,gl", "ha", "Arka ayak sehpada, ön ayak ileride|Gövde hafif önde, derine in|Ön ayakla it", "Tek bacak, yüksek gerilim; kalçaya da etkili.", "-4LVK1crLSw"],
+    ["Seated Leg Curl", "Makine", 1, "ha", "", "Ped bacak arkasında, kalça sabit|Topukları kalçaya çek|Yavaşça dön", "Kalça bükülü olduğu için hamstring gerilmiş; yatarak curla kıyasla daha fazla büyüme bildirilmiştir.", "Z5pRnXaCjpM"],
+    ["Romanian Deadlift (RDL)", "Barbell", 1, "ha,gl", "lb", "Dizler hafif bükülü, sırt düz|Kalçayı geriye iterek barı bacak boyunca indir|Hamstring gerilince kalçayı ileri iterek kalk", "Hamstringi gerilmiş uzunlukta yükler.", "uhghy9pFIPY"]
+  ]},
+  {r: "Kalça", e: [
+    ["Hip Thrust", "Barbell", 1, "gl", "ha,qu", "Üst sırt sehpada, bar kalçada|Kalçayı it, üstte sık, çene içeride|Kontrollü in", "Kalça aktivasyonu en yüksek hareketlerden; üstte tam sıkım yap.", "NDlzVV-UCHE"]
+  ]},
+  {r: "Baldır", e: [
+    ["Standing Calf Raise (Ayakta)", "Makine", 1, "ca", "", "Ayak ucu platformda, topuk boşta|Tam gerilmiş aşağıdan başla|Parmak ucunda yüksel, üstte 1 sn bekle", "Gastroknemius için tam gerilim şart; kısa hareket sonucu azaltır.", "4HQ8Am9IuME"],
+    ["Seated Calf Raise (Oturarak)", "Makine", 1, "ca", "", "Dizler 90°, ped dizin üstünde|Tam aşağıdan yüksel|Üstte sık", "Dizler bükülüyken soleus çalışır.", "I1uQtobaNRQ"]
+  ]},
+  {r: "Karın", e: [
+    ["Cable Crunch", "Kablo", 1, "ab", "", "Dizlerinin üstüne çök, halat başın yanında|Omurgayı kıvırarak dirsekleri dizlere indir|Yavaş aç", "Aşamalı yüklenebilir; hareket kalçadan değil karından gelmeli.", "AV5PmZJIrrw"],
+    ["Hanging Leg Raise (Asılı Bacak Kaldırma)", "Vücut ağırlığı", 1, "ab", "fa", "Barda asılı, gövde sabit|Dizleri göğse kaldırıp pelvisi kıvır|Kontrollü indir", "Pelvisi kıvırmazsan kalça fleksörleri çalışır; kıvırmaya odaklan.", "JXztA3fLp50"]
+  ]}
+];
+
+/* ===== Genişletilmiş hareket kütüphanesi (yeni hareketler + detay bilgisi) ===== */
+const VIDX = {"Barbell Bench Press": "XFKZ6Yw8XbE", "Incline Barbell Bench Press": "5kyLUGVq_pk", "Push-up (Şınav)": "WDIpL0pjun0", "Pec Deck Fly (Makine Fly)": "hZ0CGRaKwbQ", "Dips (Paralel Bar)": "n622LUS15_E", "Barbell Bent-Over Row": "qXrTDQG1oUQ", "One-Arm Dumbbell Row": "pYcpY20QaE8", "Straight-Arm Pulldown": "o6LIKji8TCk", "Deadlift (Yerden Çekiş)": "ZaTM37cfiDs", "Back Extension (Hiperekstansiyon)": "gLT-WLH84B4", "Overhead Press (Barbell)": "bMksDb5a3P0", "Face Pull": "ljgqer1ZpXg", "Arnold Press": "ris9tKqMwgU", "Bent-Over Rear Delt Fly": "UO_v23hHAdM", "Barbell Curl": "9BpYNH4nb_Q", "Bayesian Cable Curl": "BAJjdoZiWgU", "Close-Grip Bench Press": "nEF0bv2FW94", "Cable Overhead Triceps Extension": "AUsSlsBu5eg", "Barbell Back Squat": "QLbMsabhBqY", "Walking Lunge": "_p_K5U9_mHs", "Lying Leg Curl": "3gZm9wGTsEo", "Goblet Squat": "JO7D6GJ98wY", "Glute Bridge": "KI6fjDqGZh4", "Cable Kickback": "5jJNfIlKTmg", "Hip Abduction (Makine)": "5O_Y9l__iao", "Leg Press Calf Raise": "sluiSitVePs", "Plank": "6LqqeBtFn9M", "Ab Wheel Rollout": "NbudTqiwguk", "Dumbbell Shrug": "xiLT85G_GuU", "Barbell Shrug": "KbsQ1E8Hg0o"};
+const LIBX = {
+  "Göğüs": [
+    ["Barbell Bench Press", "Barbell", 1, "ch", "sh,tri", "Sırtüstü uzan, gözler barın altında; kürekleri geri-aşağı sık, ayaklar yerde|Barı omuz genişliğinin yaklaşık 1,5 katı tutuşla al, dirsekler gövdeden ~45-75°|Barı alt göğse kontrollü indir, itip kilitlemeye yakın uzat", "Ağır yükle en çok ilerleme kaydedilen göğüs hareketi; kürek kemiği sabitliği hem güvenlik hem güç içindir."],
+    ["Incline Barbell Bench Press", "Barbell", 0, "ch", "sh,tri", "Sehpayı ~30° eğ, kürekleri sabitle|Barı üst göğse indir|Omuz hizasının hafif üstüne doğru it", "Üst göğüs ve ön omuzu daha çok yükler; 30° üstü eğimlerde omuz payı artar."],
+    ["Push-up (Şınav)", "Vücut ağırlığı", 0, "ch", "sh,tri,ab", "Eller omuzdan biraz geniş, vücut baştan topuğa düz|Dirsekler ~45°, göğüs yere yaklaşana kadar in|Yere iterek tam uzan, karnı sıkı tut", "Ekipmansız; zorsa eğimli yüzeyde, kolaysa ayakları yükselterek veya ağırlık ekleyerek ilerlet."],
+    ["Pec Deck Fly (Makine Fly)", "Makine", 1, "ch", "sh", "Kolları omuz hizasında tutaçlara yerleştir, sırt yaslı|Göğsü sıkarak kolları önde birleştir|Göğüs gerilene kadar yavaş aç (omuz öne yuvarlanmasın)", "Gerilmiş pozisyonda yük taşıyan izolasyon; tükenmeye yaklaşmak güvenli ve kolaydır."],
+    ["Dips (Paralel Bar)", "Vücut ağırlığı", 0, "ch", "tri,sh", "Barlarda kollar uzun, gövde hafif öne eğik|Dirsekleri yana açarak omuz seviyesine kadar in|Göğsü sıkarak yukarı it", "Öne eğik gövde göğüs, dik gövde triseps vurgusu verir; omuzda sorun varsa derine inme."]
+  ],
+  "Sırt": [
+    ["Barbell Bent-Over Row", "Barbell", 1, "lat,tr", "bi,lb,fa", "Kalçadan eğil, sırt nötr, bar dizler hizasında|Barı göbeğe doğru çek, dirsekler geriye|Gövdeyi sabit tutup kontrollü indir", "Sırt kalınlığı için güçlü bir hareket; bel zorlanırsa chest supported row tercih et."],
+    ["One-Arm Dumbbell Row", "Dumbbell", 1, "lat", "bi,tr,fa", "Bir el ve diz sehpada, sırt düz|Dumbbell'ı kalçaya doğru çek (dirsek geriye-yukarı)|Kolu tam uzatıp lat'ı gerdir", "Tek taraflı çalışma dengesizlikleri görünür kılar ve geniş hareket açıklığı sağlar."],
+    ["Straight-Arm Pulldown", "Kablo", 0, "lat", "tr", "Kablonun karşısında hafif öne eğil, kollar hafif bükülü|Kolları düz tutarak çubuğu kalçaya çek|Lat gerilene kadar yavaş yukarı bırak", "Lat'ı biseps devre dışıyken izole eder; dirseği bükmeden yap."],
+    ["Deadlift (Yerden Çekiş)", "Barbell", 0, "ha,gl", "lb,tr,qu,fa", "Bar ayak ortasında, kalçayı geri it, sırt nötr|Barı vücuda yakın tutarak bacaklarla yerden it|Kalçayı ileri iterek dik dur, kontrollü indir", "Çok sayıda kası ağır yükler; yorgunluk yönetimi için hacmi düşük, tekniği temiz tut."],
+    ["Back Extension (Hiperekstansiyon)", "Makine", 0, "lb", "gl,ha", "Kalçalar pedin kenarında, topuklar sabit|Beli düz tutarak kalçadan öne eğil|Gövdeyi vücut hizasına kadar kaldır, aşırı geriye bükme", "Bel ve kalçayı yükler; hareketi kalçadan başlatmak glute vurgusunu artırır."]
+  ],
+  "Omuz": [
+    ["Overhead Press (Barbell)", "Barbell", 1, "sh", "tri,ab", "Bar köprücük üstünde, dirsekler hafif önde|Karın ve kalçayı sık, barı başının hafif önünden yukarı it|Bar geçince başı öne alıp tam kilitle, kontrollü indir", "Ön omuz ve triseps için ağır itiş; belden geriye yaslanma."],
+    ["Face Pull", "Kablo", 1, "sh", "tr", "Halat yüz hizasında, ağırlığı geri al|Halatı yüze çek, dirsekler yüksek ve dışa dönük|Kürekleri sık, yavaş bırak", "Arka omuz ve üst sırtı çalıştırır; omuz dengesi için yaygın kullanılır."],
+    ["Arnold Press", "Dumbbell", 0, "sh", "tri", "Dumbbell'lar göğüs önünde, avuç içleri sana dönük|İterken kolları dışa döndür|Üstte avuçlar ileri bakar, yavaş indir", "Ön ve yan omuzu geniş hareket açıklığıyla çalıştırır; hafif ağırlıkla başla."],
+    ["Bent-Over Rear Delt Fly", "Dumbbell", 1, "sh", "tr", "Kalçadan eğil, dumbbell'lar yere sarkık|Kolları yana-geriye aç, arka omuzu sık|Kontrollü indir", "Arka omuzun doğrudan hareketi; küçük kaslar için hafif ağırlık ve tam kontrol."]
+  ],
+  "Ön Kol": [
+    ["Barbell Curl", "Barbell", 0, "bi", "fa", "Omuz genişliğinde tutuş, dirsekler gövdede|Barı omuza kıvır, gövdeyi sallama|Tam uzatarak yavaş indir", "EZ-bar bilekleri rahatlatır; ağır yüklenebilen temel biseps hareketi."],
+    ["Bayesian Cable Curl", "Kablo", 1, "bi", "fa", "Kabloya sırtını dön, kol vücudun gerisinde|Kolu öne kıvır, dirsek gövdenin arkasında kalsın|Yavaş indir, biseps'i ger", "Kol gövdenin gerisinde olduğu için biseps gerilmiş pozisyonda yüklenir."]
+  ],
+  "Arka Kol": [
+    ["Close-Grip Bench Press", "Barbell", 0, "tri", "ch,sh", "Omuz genişliğinde tutuş, dirsekler gövdeye yakın|Barı alt göğse indir|Triseps ile yukarı it", "Ağır yüklenebilen triseps hareketi; tutuşu aşırı daraltma (bilekler zorlanır)."],
+    ["Cable Overhead Triceps Extension", "Kablo", 1, "tri", "", "Kabloya sırtını dön, halatı başının arkasına al|Dirsekleri sabit tutup öne uzat|Gerilmiş pozisyona yavaş dön", "Uzun başı gerilmişken çalıştırır; kablo yükü sabittir."]
+  ],
+  "Bacak": [
+    ["Barbell Back Squat", "Barbell", 1, "qu,gl", "ha,lb,ab", "Bar üst sırtta, ayaklar omuz genişliğinde, uçlar hafif dışa|Nefes al, karnı sık, kalça ve dizi birlikte bükerek in|Ayak ortasından it, dizleri ayak yönünde tut", "Ağır bacak temeli; derinlik kontrollü olmalı, bel nötr kalmalı."],
+    ["Walking Lunge", "Dumbbell", 0, "qu,gl", "ha", "Dumbbell'lar yanda, uzun bir adım at|Arka diz yere yaklaşana kadar in|Ön ayakla iterek öne yürü", "Tek bacak çalışır; kalça ve quads için etkili, denge geliştirir."],
+    ["Lying Leg Curl", "Makine", 0, "ha", "ca", "Yüzüstü uzan, ped bileklerin üstünde|Topukları kalçaya çek|Yavaşça uzat", "Hamstring izolasyonu; seated curl'e ek olarak yapılabilir."],
+    ["Goblet Squat", "Dumbbell", 0, "qu,gl", "ab", "Dumbbell'ı göğüs önünde iki elle tut|Gövde dik, kalçayı yere doğru indir|Ayak ortasından kalk", "Squat tekniği öğrenmek için ideal; öndeki yük dengeyi kolaylaştırır."]
+  ],
+  "Kalça": [
+    ["Glute Bridge", "Vücut ağırlığı", 0, "gl", "ha", "Sırtüstü, dizler bükülü, ayaklar kalçaya yakın|Kalçayı yukarı it, üstte sık|Yavaşça indir", "Hip thrust'ın kolay versiyonu; ısınmada kalça aktivasyonu için de kullanılır."],
+    ["Cable Kickback", "Kablo", 0, "gl", "ha", "Bileğe kablo bağla, hafif öne eğil|Bacağı geriye ve yukarı it|Kontrollü dön", "Kalçayı izole eder; belden değil kalçadan hareket et."],
+    ["Hip Abduction (Makine)", "Makine", 0, "gl", "", "Pedler dizlerin dışında, sırt yaslı|Dizleri dışa aç|Yavaş kapat", "Gluteus medius'u çalıştırır; hafif öne eğilmek kalçayı daha çok devreye sokabilir."]
+  ],
+  "Baldır": [
+    ["Leg Press Calf Raise", "Makine", 0, "ca", "", "Ayak uçları platformun alt kenarında|Topuğu bırakıp tam gerilim al|Parmak ucunda yüksel, üstte sık", "Dizler düz olduğundan gastroknemius çalışır; ağırlığı güvenli sınırda tut."]
+  ],
+  "Karın": [
+    ["Plank", "Vücut ağırlığı", 0, "ab", "gl,sh", "Dirsekler omuz altında, vücut düz çizgide|Karın ve kalçayı sık, bel çökmesin|30-60 sn pozisyonu koru", "İzometrik core dayanıklılığı; form bozulunca seti bitir."],
+    ["Ab Wheel Rollout", "Ekipman", 1, "ab", "lat,sh", "Dizlerinin üstünde tekerleği tut|Vücudu düz tutarak ileri yuvarlan|Karından çekerek geri dön", "Uzamış pozisyonda karına yük bindirir; bel çökerse mesafeyi kısalt."]
+  ],
+  "Trapez": [
+    ["Dumbbell Shrug", "Dumbbell", 1, "tr", "fa", "Dumbbell'lar yanda, omuzlar rahat|Omuzları kulaklara doğru kaldır|Üstte 1 sn bekle, yavaş indir", "Üst trapez; başı öne eğme, omuzları döndürme."],
+    ["Barbell Shrug", "Barbell", 0, "tr", "fa", "Bar önde, omuz genişliğinde tutuş|Omuzları dik yukarı çek|Kontrollü indir", "Daha ağır yüklenebilir; tutuş zayıfsa kayış (straps) kullanılabilir."]
+  ]
+};
+for (const g of LIB) if (LIBX[g.r]) LIBX[g.r].forEach(e => g.e.push(e));
+LIB.push({r: "Trapez", e: LIBX["Trapez"]});
+LIB.forEach(g => g.e.forEach(e => { if (!e[7] && VIDX[e[0]]) e[7] = VIDX[e[0]]; }));
+
+const SC = "3–4 set × 5–8 tekrar · dinlenme 2–4 dk";
+const SM = "3–4 set × 8–12 tekrar · dinlenme 2–3 dk";
+const SI = "2–4 set × 10–15 tekrar · dinlenme 1–2 dk";
+const SH = "3–4 set × 12–20 tekrar · dinlenme 1–2 dk";
+/* [volüm, hatalar(|), alternatif/ilerletme, güvenlik, tür·seviye] */
+const DET = {
+  "Incline Dumbbell Press (Eğimli)": [SM, "Sehpayı 45°'nin üstüne dikleştirip yükü omuza bindirmek|Dirsekleri gövdeden 90° dik açıp yana açmak|Dumbbell'ları sekerek indirip alt gerilimi kaybetmek", "Eğimli chest press makinesi, incline barbell press, low-to-high cable fly. İlerletme: önce tekrar aralığının üstüne çık, sonra ağırlığı artır.", "Omuz zorlanırsa eğimi 30°'de tut ve dirsek açısını daralt. Ağır setlerde dumbbell'ları güvenle bırakmak için yardımcı iste.", "Bileşik · Başlangıç-Orta"],
+  "Dumbbell Bench Press": [SM, "Kürek kemiklerini sabitlememek, omuzların öne yuvarlanması|Dirsekleri gövdeye 90° dik açmak|Üstte dumbbell'ları çarpıştırıp gerilimi bırakmak", "Barbell bench press, chest press makinesi, şınav. Tekrar aralığının üst sınırına gelince ağırlığı artır.", "Ağır dumbbell'ları kalkarken dizlerinden destek alarak sehpaya taşı; tükenmeye yakın setlerde yardımcı iste.", "Bileşik · Başlangıç"],
+  "Chest Press Makinesi": [SM, "Oturağı ayarlamayıp tutaçları göğüs hizasından uzak tutmak|Omuzların öne yuvarlanması|Dirsekleri tam kilitleyip yükü kemiğe bırakmak", "Dumbbell press, şınav, pec deck. İlerletme: pin yükü artır veya üstte 1 sn duraklama ekle.", "Makine denge istemez; yine de omuzda keskin ağrı hissedersen dur ve oturak/tutaç ayarını gözden geçir.", "Bileşik · Başlangıç"],
+  "Cable Crossover": [SI, "Kolları bükerek hareketi presse çevirmek|Gövdeyi sallayarak ağırlığı çekmek|Elleri birbirinin ötesine geçirip omuzu öne yuvarlamak", "Pec deck, sehpada dumbbell fly. Kablo yüksekliğini değiştirerek üst/orta/alt göğüs vurgusunu ayarla.", "Hafif yük ve tam kontrol; omuz önü gerildiğinde açıklığı daralt.", "İzolasyon · Başlangıç-Orta"],
+  "Lat Pulldown": [SM, "Gövdeyi geriye atıp ataletle çekmek|Çubuğu ensenin arkasına indirmek|Üstte kolları tam uzatmamak", "Barfiks, close-grip pulldown, nötr tutuşlu pulldown. Tutuş genişliğini değiştirerek hissi ayarla.", "Çubuğu ensenin arkasına indirme (omuz için önerilmez). Dirsek/omuz ağrısında nötr tutuşu dene.", "Bileşik · Başlangıç"],
+  "Barfiks (Pull-up)": ["3–4 set × tükenmeye 1–2 tekrar kala · dinlenme 2–3 dk", "Hareketi kürek kemiklerini indirmeden sadece kollarla başlatmak|Alt noktada kolları tam uzatmamak veya sallanmak|Çeneyi aşmak için başı öne uzatmak", "Lat pulldown, yardımlı barfiks (lastik/makine), eksantrik (yavaş inen) barfiks. Güçlenince kemerle ağırlık ekle.", "Kolları aniden bırakma; omuz ve dirsek ağrısında hacmi azalt.", "Bileşik · Orta-İleri"],
+  "Chest Supported Row": [SM, "Çekerken omuzları kulaklara kaldırmak|Göğsü pedden kaldırıp bel yardımı kullanmak|Kürekleri hareket sonunda sıkmayıp sadece kolla çekmek", "Seated cable row, t-bar row, tek kol dumbbell row.", "Bel yükü düşüktür; boynu nötr tutmayı unutma.", "Bileşik · Başlangıç"],
+  "Seated Cable Row (Oturarak Kürek)": [SM, "Gövdeyi ileri-geri sallamak|Omuzları öne yuvarlayıp kürekleri açık bırakmak|Beli yuvarlak bırakmak", "Chest supported row, tek kollu cable row. Tutaç değiştirerek vurguyu ayarla.", "Beli nötr tut; ağır çekişte bel yuvarlanıyorsa ağırlığı azalt.", "Bileşik · Başlangıç"],
+  "Lateral Raise (Yan Omuz)": [SH, "Ağırlığı aşırı artırıp gövdeyi sallamak|Kolu omuz hizasının çok üstüne çıkarmak|Dumbbell'ları aşağıda tamamen bırakıp gerilimi kaybetmek", "Cable lateral raise, makine yan omuz, lean-away lateral raise. İlerletme: 12–20 tekrar içinde ağırlık ekle.", "Omuzda sıkışma hissedersen kolları hafif önde (skapular düzlemde) kaldır.", "İzolasyon · Başlangıç"],
+  "Cable Lateral Raise": [SH, "Gövdeyi yana yatırıp ataletle kaldırmak|Kolu omuz hizasının çok üstüne çıkarmak|İnerken gerilimi bırakmak", "Dumbbell lateral raise. Kablo yüksekliğini düşük/orta ayarla.", "Ağırlığı hafif tut; omuzda sıkışma varsa kol açısını öne al.", "İzolasyon · Başlangıç-Orta"],
+  "Dumbbell Shoulder Press": [SM, "Belden aşırı kavis yapmak|Dirsekleri çok aşağı düşürmek|Üstte tam uzanmadan yarım tekrarla bitirmek", "Barbell overhead press, makine omuz press, Arnold press.", "Bel kavis yapıyorsa sırt desteği olan sehpa kullan; omuz ağrısında dirsek açısını öne al.", "Bileşik · Başlangıç-Orta"],
+  "Reverse Pec Deck (Arka Omuz)": [SH, "Ağırlığı sırt kasıyla çekip kürekleri aşırı sıkmak|Gövdeyi geriye atmak|Bilekleri bükmek", "Bent-over rear delt fly, face pull. Hafif ağırlık, yüksek tekrar.", "Aşırı ağırlıktan kaçın; omuz arkasında keskin ağrıda dur.", "İzolasyon · Başlangıç"],
+  "Incline Dumbbell Curl": [SI, "Dirsekleri öne taşıyıp hareketi kolaylaştırmak|Ağır yükle omuzu öne çekmek|Alt noktada kolu tam uzatmayıp gerilimi bırakmak", "Bayesian cable curl, preacher curl, barbell curl.", "Başı sehpaya yasla; omuz önünde rahatsızlık varsa eğimi artır.", "İzolasyon · Orta"],
+  "Preacher Curl (Scott)": [SI, "Dirsekleri pedden kaldırmak|Alt noktada kolu hızla düşürüp dirseği zorlamak|Barı sallayarak kaldırmak", "Dumbbell/EZ preacher, incline curl.", "Alt noktada kolu aniden bırakma (biseps tendonu ve dirsek için); kontrollü in.", "İzolasyon · Orta"],
+  "Hammer Curl": [SI, "Ağırlık için gövdeyi sallamak|Bilekleri bükmek|Hareketi yarım yapmak", "Cross-body hammer curl, halat hammer curl.", "Ağırlığı kontrol edebileceğin seviyede tut.", "İzolasyon · Başlangıç"],
+  "Overhead Triceps Extension": [SI, "Dirsekleri yana açıp ağırlığı öne düşürmek|Belden aşırı kavis yapmak|Üstte kolları tam uzatmamak", "Cable overhead extension, EZ-bar overhead extension.", "Dumbbell'ı iki elle sıkı tut; dirsek hassasiyetinde hafif başla.", "İzolasyon · Orta"],
+  "Skull Crusher (Lying Triceps Extension)": [SI, "Dirsekleri yana açmak|Barı çok ağır alıp omuzları devreye sokmak|Bileği geriye bükerek tutmak", "Overhead extension, pushdown, dumbbell skull crusher.", "Ağır setlerde yardımcı kullan; dirsek ağrısında EZ-bar veya kabloya geç.", "İzolasyon · Orta"],
+  "Triceps Pushdown (Halat)": [SI, "Dirsekleri vücuttan ayırmak|Gövdeyi eğip bastırarak yükü artırmak|Üstte tam uzatmamak", "Bar/V-bar pushdown, tek kol cable pushdown.", "Dirseği aşırı sert kilitlemeden kontrollü uzat.", "İzolasyon · Başlangıç"],
+  "Hack Squat": [SM, "Topukları platformdan kaldırmak|Dizleri içe kaçırmak|Yeterli derinliğe inmeyip yarım tekrar yapmak", "Leg press, goblet squat, barbell squat.", "Dizleri ayak yönünde tut; ağır setlerde güvenlik kollarını ayarla.", "Bileşik · Başlangıç-Orta"],
+  "Leg Press": [SM, "Alt noktada kalçanın pedden kalkması (bel yuvarlanır)|Dizleri kilitlemek|Dizleri içe çökertmek", "Hack squat, barbell squat. Ayak yerleşimiyle vurguyu değiştir.", "Beli yuvarlamayacağın derinliğe kadar in; güvenlik kollarını kullan.", "Bileşik · Başlangıç"],
+  "Leg Extension": [SI, "Gövdeyi geriye atıp ataletle kaldırmak|Üstte sıkmadan hızla indirmek|Çok ağır yükle diz eklemini zorlamak", "Tek bacak leg extension, sissy squat.", "Diz ağrısı varsa hareket açıklığını daralt; çok ağır yükten kaçın.", "İzolasyon · Başlangıç"],
+  "Bulgarian Split Squat": [SM, "Ön ayağı bankaya çok yakın koymak (diz öne kayar)|Gövdeyi aşırı öne/arkaya yatırmak|Dengesizlik yüzünden çok hafif yükle kalmak", "Walking lunge, split squat, goblet squat.", "Dengeyi kaybediyorsan yükü azalt; dizini ayak yönünde tut.", "Bileşik · Orta"],
+  "Seated Leg Curl": [SI, "Kalçayı pedden kaldırmak|Ağırlığı sallayarak çekmek|Alt noktada gerilimi bırakmak", "Lying leg curl, RDL.", "Kramp olursa ağırlığı azalt; ağrı varsa dur.", "İzolasyon · Başlangıç"],
+  "Romanian Deadlift (RDL)": [SM, "Belden eğilmek (kalçadan değil)|Barı vücuttan uzak tutmak|Dizleri fazla bükerek squat'a çevirmek", "Dumbbell RDL, hip hinge, hamstring curl.", "Beli nötr tut; yorgunlukta ağırlığı düşür, bel yuvarlanıyorsa seti bitir.", "Bileşik · Orta"],
+  "Hip Thrust": [SM, "Üstte beli aşırı kavisletmek|Dizleri içe/dışa kaçırmak|Başı geriye atmak (çene içeride kalmalı)", "Glute bridge, cable pull-through.", "Barı kalça üzerinde pedle koru; hareket kalçadan olsun, bel sorun çıkarmasın.", "Bileşik · Başlangıç"],
+  "Standing Calf Raise (Ayakta)": [SH, "Aşağıda tam gerilimi yapmamak|Üstte beklemeden sekmek|Çok hızlı yapmak", "Seated calf raise, leg press calf raise.", "Aşil/tendon hassasiyetinde yavaş tempo kullan.", "İzolasyon · Başlangıç"],
+  "Seated Calf Raise (Oturarak)": [SH, "Aşağıda tam gerilimi yapmamak|Üstte beklemeden sekmek|Çok hızlı yapmak", "Standing calf raise, leg press calf raise.", "Aşil/tendon hassasiyetinde yavaş tempo kullan.", "İzolasyon · Başlangıç"],
+  "Cable Crunch": [SI, "Kalçayı ileri-geri salmak|Kollarla çekmek|Beli kalçadan bükerek omurgayı kıvırmamak", "Ab wheel rollout, hanging leg raise.", "Hafif yükle omurga kıvrımını öğren; bel ağrısında hacmi azalt.", "İzolasyon · Başlangıç"],
+  "Hanging Leg Raise (Asılı Bacak Kaldırma)": ["3 set × 8–15 tekrar · dinlenme 1–2 dk", "Sallanmak (ivme kullanmak)|Pelvisi kıvırmadan sadece bacak kaldırmak|Omuzları kulaklara çekmek", "Dizli kaldırma, captain's chair, ab wheel rollout.", "Omuz/bel sorununda dizleri bükerek yap; kavrama yetmiyorsa kayış kullan.", "İzolasyon · Orta-İleri"],
+  "Barbell Bench Press": [SC, "Kürek kemiklerini sabitlememek|Barı göğüste zıplatmak|Ayakları yerden kaldırmak veya kalçayı sehpadan kaldırmak", "Dumbbell bench press, chest press makinesi. İlerletme: küçük plakalarla (1–2,5 kg) kademeli artır.", "Ağır setlerde güvenlik kolları ya da yardımcı kullan; tek başına kaldıramayacağın yükle çalışma.", "Bileşik · Orta"],
+  "Incline Barbell Bench Press": [SM, "Sehpayı çok dikleştirmek|Barı boyuna doğru indirmek|Kalçayı sehpadan kaldırmak", "Incline dumbbell press, eğimli makine.", "Omuz ağrısında eğimi azalt; ağır setlerde yardımcı kullan.", "Bileşik · Orta"],
+  "Push-up (Şınav)": ["3 set × tükenmeye 1–2 tekrar kala · dinlenme 1–2 dk", "Belin çökmesi veya kalçanın yukarı kalkması|Dirsekleri 90° yana açmak|Yarım hareket yapmak", "Eğimli şınav (kolaylaştırma), ayakları yükseltme, ağırlıklı yelek (zorlaştırma).", "Bilek ağrısında yumruk veya şınav barı kullan.", "Bileşik · Başlangıç"],
+  "Pec Deck Fly (Makine Fly)": [SI, "Omuzları öne yuvarlamak|Ağırlığı çok yüklenip hareket açıklığını kısaltmak|Başı öne atmak", "Cable crossover, dumbbell fly.", "Omuz önünde ağrıda açıklığı daralt.", "İzolasyon · Başlangıç"],
+  "Dips (Paralel Bar)": ["3 set × 6–12 tekrar · dinlenme 2–3 dk", "Omuzları kulaklara çekmek|Çok derine inip omuzu zorlamak|Sallanarak ivme kullanmak", "Makineli dips, destekli dips, close-grip bench press. Güçlenince kemerle ağırlık ekle.", "Omuz hassasiyetinde yarım derinlikte kal veya makineyle yap.", "Bileşik · Orta-İleri"],
+  "Barbell Bent-Over Row": [SM, "Belin yuvarlanması|Gövdeyi sallayarak çekmek|Barı göbek yerine göğse çekip omuzu öne yuvarlamak", "Chest supported row, one-arm row, t-bar row.", "Bel yorulursa ağırlığı azalt veya desteği olan versiyona geç.", "Bileşik · Orta"],
+  "One-Arm Dumbbell Row": [SM, "Gövdeyi döndürmek|Dirsek yerine omuzla çekmek|Alt noktada kolu tam uzatmamak", "Chest supported row, seated cable row.", "Sırtı nötr tut; ağır dumbbell'ı kontrol ederek bırak.", "Bileşik · Başlangıç"],
+  "Straight-Arm Pulldown": [SI, "Dirsekleri bükerek bastırmak|Gövdeyi aşırı öne-arkaya sallamak|Hareket açıklığını kısaltmak", "Lat pulldown, dumbbell pullover.", "Omuz önü gerildiğinde açıklığı daralt.", "İzolasyon · Orta"],
+  "Deadlift (Yerden Çekiş)": ["3–4 set × 3–6 tekrar · dinlenme 3–5 dk", "Belin yuvarlanması|Barı vücuttan uzak tutmak|Kalçayı çok erken yükseltmek (bel yükü artar)", "Romanian deadlift, trap bar deadlift. İlerletme: küçük plakalarla artır.", "Kemer ve kayış (straps) kullanabilirsin; teknik bozuluyorsa seti bitir; bel ağrısında doktora danış.", "Bileşik · Orta-İleri"],
+  "Back Extension (Hiperekstansiyon)": [SI, "Gövdeyi hızla fırlatmak|Üstte beli aşırı geriye bükmek|Ağırlıkla yetersiz kontrol", "RDL, glute bridge.", "Bel ağrısı varsa ağırlıksız dene; hareketi kalçadan başlat.", "Bileşik · Başlangıç"],
+  "Overhead Press (Barbell)": [SM, "Belden geriye yaslanmak|Barı yüzün önüne değil uzağa itmek|Dirsekleri aşırı yana açmak", "Dumbbell shoulder press, makine omuz press.", "Karın-kalça sıkılığını koru; omuz ağrısında dumbbell'a geç.", "Bileşik · Orta"],
+  "Face Pull": [SH, "Ağır alıp gövdeyi geri sallamak|Dirsekleri düşürmek|Boynu öne uzatmak", "Reverse pec deck, bent-over rear delt fly.", "Hafif yük; omuz önü gerilmesin diye halatı yüz hizasında tut.", "İzolasyon · Başlangıç"],
+  "Arnold Press": [SM, "Dönüşü aceleye getirmek|Belden geriye yaslanmak|Dirsekleri çok aşağı düşürmek", "Dumbbell shoulder press.", "Omuz esnekliği sınırlıysa hafif yükle başla.", "Bileşik · Orta"],
+  "Bent-Over Rear Delt Fly": [SH, "Kolları düz uzatmak yerine bükerek çekmek|Gövdeyi yukarı doğru kaldırmak|Ağırlığı sallayarak kaldırmak", "Reverse pec deck, face pull.", "Beli düz tut; ağırlığı hafif tut.", "İzolasyon · Başlangıç-Orta"],
+  "Barbell Curl": [SI, "Gövdeyi sallamak|Dirsekleri öne taşımak|Alt noktada tam uzatmamak", "EZ-bar curl, dumbbell curl, cable curl.", "Bilek ağrısında EZ-bar kullan; bel kavis yapma.", "İzolasyon · Başlangıç"],
+  "Bayesian Cable Curl": [SI, "Dirseği öne taşıyıp gerilimi azaltmak|Gövdeyi sallamak|Hareket açıklığını kısaltmak", "Incline dumbbell curl, preacher curl.", "Hafif ağırlıkla başla; ön omuzda rahatsızlık varsa kol açısını azalt.", "İzolasyon · Orta"],
+  "Close-Grip Bench Press": [SM, "Tutuşu aşırı daraltmak|Dirsekleri yana açmak|Barı çok aşağı indirip göğse çarptırmak", "Dips, skull crusher, pushdown.", "Ağır setlerde yardımcı kullan; bilek ağrısında tutuşu genişlet.", "Bileşik · Orta"],
+  "Cable Overhead Triceps Extension": [SI, "Dirsekleri yana açmak|Belden aşırı kavis yapmak|Üstte tam uzatmamak", "Dumbbell overhead extension, EZ-bar overhead extension.", "Dirsek hassasiyetinde hafif başla; kablo yüksekliğini ayarla.", "İzolasyon · Orta"],
+  "Barbell Back Squat": [SC, "Dizleri içe çöktürmek|Belin yuvarlanması (butt wink aşırıysa derinliği azalt)|Gövdeyi çok öne yatırmak", "Hack squat, leg press, goblet squat. İlerletme: küçük plakalarla artır.", "Güvenlik kollarını/rack'i kullan; ağır setlerde yardımcı iste. Diz veya bel ağrısında doktora danış.", "Bileşik · Orta-İleri"],
+  "Walking Lunge": ["3 set × 8–12 adım (her bacak) · dinlenme 2 dk", "Adımı çok kısa atıp dizi ileri kaydırmak|Gövdeyi öne yatırmak|Dengeyi kaybedip aceleyle adım atmak", "Reverse lunge, split squat, Bulgarian split squat.", "Dengeni güvene almak için hafif başla; diz ağrısında adım boyunu uzat.", "Bileşik · Orta"],
+  "Lying Leg Curl": [SI, "Kalçayı pedden kaldırmak|Ağırlığı sallamak|Alt noktada gerilimi bırakmak", "Seated leg curl, RDL.", "Ağrı veya kramp varsa hafiflet.", "İzolasyon · Başlangıç"],
+  "Goblet Squat": ["3 set × 8–15 tekrar · dinlenme 1–2 dk", "Dizleri içe çöktürmek|Topukları kaldırmak|Gövdeyi çok öne yatırmak", "Barbell squat, hack squat.", "Hafif dumbbell ile başla; derinliği rahat aralıkta tut.", "Bileşik · Başlangıç"],
+  "Glute Bridge": ["3 set × 12–20 tekrar · dinlenme 1 dk", "Beli aşırı kavisletmek|Dizleri içe kaçırmak|Hızlı ve kontrolsüz yapmak", "Hip thrust, tek bacak glute bridge.", "Boyunda ve belde rahatsızlık varsa hareket aralığını daralt.", "Bileşik · Başlangıç"],
+  "Cable Kickback": [SI, "Belden kaldırarak hareketi çalmak|Bacağı çok yukarı atmak|Gövdeyi dönmek", "Hip thrust, glute bridge.", "Hafif ağırlık, kontrollü tempo.", "İzolasyon · Başlangıç"],
+  "Hip Abduction (Makine)": [SH, "Gövdeyi sallamak|Ataletle itmek|Çok hızlı yapmak", "Yan yatış bacak kaldırma, kablo abduction.", "Kalçada ağrı varsa hareket açıklığını daralt.", "İzolasyon · Başlangıç"],
+  "Leg Press Calf Raise": [SH, "Aşağıda tam gerilimi yapmamak|Dizleri kilitlemek|Aşırı ağır yük", "Standing calf raise, seated calf raise.", "Dizlerini kilitlemeden hafif bükük tut.", "İzolasyon · Başlangıç"],
+  "Plank": ["3 set × 20–60 sn · dinlenme 1 dk", "Belin çökmesi|Kalçanın aşırı yukarı kalkması|Nefes tutmak", "Yan plank, ab wheel rollout, hanging leg raise.", "Bel ağrısı hissedersen sür; dizli plank'a geç.", "İzometrik · Başlangıç"],
+  "Ab Wheel Rollout": ["3 set × 6–12 tekrar · dinlenme 1–2 dk", "Beli çökertmek|Çok uzağa yuvarlanıp kontrolü kaybetmek|Kalçayı geriye atmak", "Dizlerinden destekli rollout, cable crunch.", "Bel ağrısı veya çökmeye başlıyorsan mesafeyi kısalt; yeni başlıyorsan duvara karşı yap.", "İzolasyon · Orta-İleri"],
+  "Dumbbell Shrug": [SH, "Omuzları döndürmek|Başı öne atmak|Hareketi yarım bırakmak", "Barbell shrug, kablo shrug.", "Tutuş zayıfsa kayış kullan; boyun gerilimine dikkat et.", "İzolasyon · Başlangıç"],
+  "Barbell Shrug": [SH, "Omuzları döndürmek|Dirsekleri bükerek çekmek|Çok ağır yükle yarım tekrar", "Dumbbell shrug, kablo shrug.", "Tutuş zayıfsa kayış kullan; boyun gerilimine dikkat et.", "İzolasyon · Başlangıç"]
+};
+function detHTML(n) {
+  const d = DET[n];
+  if (!d) return '';
+  return `<div class="inf-sr"><b>Önerilen volüm · ${esc(d[4])}</b>${esc(d[0])}</div>` +
+    `<h2>Sık yapılan hatalar</h2><ul class="inf-ml">${d[1].split('|').map(t => `<li>${esc(t)}</li>`).join('')}</ul>` +
+    `<h2>Alternatif ve ilerletme</h2><div class="inf-p">${esc(d[2])}</div>` +
+    `<div class="inf-warn"><b>Güvenlik</b>${esc(d[3])}</div>` +
+    `<div class="inf-foot">Genel kural: setleri tükenmeye 1–3 tekrar kala bitir (RIR 1–3). Kas başına haftalık ~10+ set hipertrofi için yaygın bir hedeftir (Schoenfeld ve ark., 2017). Keskin ağrı varsa hareketi bırak; kas yorgunluğu ile ağrıyı ayır.</div>`;
+}
+
+/* Kas haritası */
+const MN = {ch: "Göğüs", sh: "Omuz", bi: "Biseps (ön kol)", tri: "Triseps (arka kol)", fa: "Bilek/ön kol", ab: "Karın", qu: "Kuadriseps (ön bacak)", ha: "Hamstring (arka bacak)", gl: "Kalça", ca: "Baldır", lat: "Kanat (lat)", tr: "Trapez", lb: "Alt bel"};
+const ZF = {sh: [[24,32,12,12,6],[64,32,12,12,6]], ch: [[36,36,13,14,6],[51,36,13,14,6]], ab: [[41,53,18,28,6]], bi: [[20,45,9,17,4],[71,45,9,17,4]], fa: [[19,64,9,22,4],[72,64,9,22,4]], qu: [[35,92,14,50,6],[51,92,14,50,6]], ca: [[37,146,10,40,5],[53,146,10,40,5]]};
+const ZB = {tr: [[38,27,24,11,5]], sh: [[24,33,12,11,6],[64,33,12,11,6]], lat: [[36,40,13,26,6],[51,40,13,26,6]], lb: [[42,68,16,14,5]], tri: [[20,45,9,21,4],[71,45,9,21,4]], fa: [[19,67,9,19,4],[72,67,9,19,4]], gl: [[34,86,15,18,8],[51,86,15,18,8]], ha: [[35,106,14,40,6],[51,106,14,40,6]], ca: [[37,150,10,34,5],[53,150,10,34,5]]};
+
+function bodySVG(P, Q) {
+  const fig = (Z, dx, lbl) => `<g transform="translate(${dx} 0)"><circle class="bb" cx="50" cy="14" r="10"/><rect class="bb" x="34" y="28" width="32" height="58" rx="10"/><rect class="bb" x="19" y="32" width="12" height="56" rx="6"/><rect class="bb" x="69" y="32" width="12" height="56" rx="6"/><rect class="bb" x="35" y="88" width="14" height="100" rx="7"/><rect class="bb" x="51" y="88" width="14" height="100" rx="7"/>` +
+    Object.keys(Z).map(k => Z[k].map(r => `<rect class="mz${P.includes(k) ? ' p' : Q.includes(k) ? ' s' : ''}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="${r[4]}"/>`).join('')).join('') +
+    `<text class="bt" x="50" y="201">${lbl}</text></g>`;
+  return `<svg class="bm" viewBox="0 0 220 206" role="img" aria-label="Hedef kas haritası">${fig(ZF, 0, 'ÖN')}${fig(ZB, 120, 'ARKA')}</svg>`;
+}
+
+function infoShow(x) {
+  const P = x[3].split(','), Q = x[4] ? x[4].split(',') : [];
+  $('#infT').textContent = x[0];
+  const web = /^https?:$/.test(location.protocol);
+  const vid = x[7] ? (web
+    ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${x[7]}?rel=0&playsinline=1" title="${esc(x[0])} nasıl yapılır" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="vid-note">Video açılmazsa aşağıdaki YouTube düğmesini kullan</div>`
+    : `<div class="vid"><a class="vid-th" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${x[7]}"><img src="https://i.ytimg.com/vi/${x[7]}/hqdefault.jpg" alt=""><span>▶</span></a></div><div class="vid-note">Videoyu izlemek için dokun (YouTube'da açılır)</div>`) : '';
+  const ytHref = x[7] ? `https://www.youtube.com/watch?v=${x[7]}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(x[0] + ' nasıl yapılır')}`;
+  $('#infB').innerHTML = vid + bodySVG(P, Q) +
+    `<div class="bml"><span class="p">Ana kas: ${P.map(k => MN[k]).join(', ')}</span>${Q.length ? `<span class="s">Yardımcı: ${Q.map(k => MN[k]).join(', ')}</span>` : ''}</div>` +
+    `<h2>Nasıl yapılır</h2><ol class="inf-st">${x[5].split('|').map(t => `<li>${esc(t)}</li>`).join('')}</ol>` +
+    `<div class="inf-tip"><b>Hipertrofi notu</b>${esc(x[6])}</div>` + detHTML(x[0]) +
+    `<a class="yt" target="_blank" rel="noopener" href="${ytHref}">▶ YouTube'da aç</a>`;
+  $('#inf').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('#infB').scrollTop = 0;
+}
+function infoClose() {
+  $('#inf').hidden = true;
+  $('#infB').innerHTML = '';
+  document.body.style.overflow = $('#pk').hidden ? '' : 'hidden';
+}
+function infoByName(n) {
+  const t = norm(n);
+  for (const g of LIB) for (const x of g.e) if (norm(x[0]) === t) return infoShow(x);
+  toast('Bu hareket için bilgi kartı yok');
+}
+if ($('#infX')) $('#infX').onclick = infoClose;
+if ($('#inf')) $('#inf').addEventListener('click', e => { if (e.target === $('#inf')) infoClose(); });
+
+
+function pkHave() {
+  return new Set(S.days[day].ids.map(id => norm(S.names[id])));
+}
+
+function pkFoot() {
+  const b = $('#pkAdd');
+  if (!b) return;
+  const n = pkSel.size;
+  b.disabled = n === 0;
+  b.textContent = n ? `Seçilenleri ekle (${n})` : 'Seçilenleri ekle';
+}
+
+function pkRender() {
+  const have = pkHave();
+  const q = norm($('#pkQ') ? $('#pkQ').value : '');
+
+  $('#pkChips').innerHTML = [['all', 'Tümü']].concat(LIB.map((g, i) => [String(i), g.r]))
+    .map(([v, l]) => `<button type="button" data-r="${v}" class="${String(pkReg) === v ? 'on' : ''}">${esc(l)}</button>`).join('');
+
+  let html = '';
+  LIB.forEach((g, ri) => {
+    if (pkReg !== 'all' && String(pkReg) !== String(ri)) return;
+    const items = g.e.map((x, ii) => ({x, ii})).filter(o => !q || norm(o.x[0] + ' ' + o.x[1] + ' ' + g.r).includes(q));
+    if (!items.length) return;
+    html += `<div class="pk-reg">${esc(g.r)}</div>` + items.map(o => {
+      const k = ri + '-' + o.ii;
+      const has = have.has(norm(o.x[0]));
+      const cls = 'pki' + (has ? ' have' : (pkSel.has(k) ? ' sel' : ''));
+      return `<button type="button" class="${cls}" data-k="${k}"${has ? ' aria-disabled="true"' : ''}>
+        <span class="ck">${has ? '' : '✓'}</span>
+        <span class="nm">${o.x[2] ? '<i>★</i>' : ''}${esc(o.x[0])}</span>
+        <span class="eq">${has ? 'Eklendi' : esc(o.x[1])}</span><span class="inf-b" data-info="${k}" role="button" aria-label="Nasıl yapılır">ⓘ</span></button>`;
+    }).join('');
+  });
+  $('#pkList').innerHTML = html || '<div class="pk-empty">Sonuç bulunamadı. Aşağıdaki “Hareket adını yaz” alanından kendin ekleyebilirsin.</div>';
+  pkFoot();
+}
+
+function pkOpen() {
+  pkReg = 'all';
+  pkSel = new Set();
+  $('#pkQ').value = '';
+  $('#pkTitle').textContent = DF[day] + ' için hareket seç';
+  $('#pk').hidden = false;
+  document.body.style.overflow = 'hidden';
+  pkRender();
+  $('#pkList').scrollTop = 0;
+}
+
+function pkClose() {
+  if ($('#pk')) $('#pk').hidden = true;
+  document.body.style.overflow = '';
+}
+
+function pkCommit() {
+  if (!pkSel.size) return;
+  const have = pkHave();
+  const regs = [];
+  let n = 0;
+  LIB.forEach((g, ri) => g.e.forEach((x, ii) => {
+    if (!pkSel.has(ri + '-' + ii) || have.has(norm(x[0]))) return;
+    const id = uid();
+    S.names[id] = x[0];
+    S.days[day].ids.push(id);
+    if (!regs.includes(g.r)) regs.push(g.r);
+    n++;
+  }));
+  if (!n) { pkClose(); return; }
+  if (!String(S.days[day].title || '').trim()) S.days[day].title = regs.join(' / ');
+  syncWeeklySnapshots(S);
+  save();
+  pkClose();
+  render();
+  toast(n + ' hareket eklendi');
+}
+
+if ($('#openPk')) $('#openPk').onclick = pkOpen;
+if ($('#pkClose')) $('#pkClose').onclick = pkClose;
+if ($('#pk')) $('#pk').addEventListener('click', e => { if (e.target === $('#pk')) pkClose(); });
+if ($('#pkQ')) $('#pkQ').addEventListener('input', () => { pkRender(); $('#pkList').scrollTop = 0; });
+if ($('#pkChips')) $('#pkChips').addEventListener('click', e => {
+  const b = e.target.closest('button[data-r]');
+  if (!b) return;
+  pkReg = b.dataset.r;
+  pkRender();
+  $('#pkList').scrollTop = 0;
+});
+if ($('#pkList')) $('#pkList').addEventListener('click', e => {
+  const ib = e.target.closest('[data-info]');
+  if (ib) { const q = ib.dataset.info.split('-'); infoShow(LIB[q[0]].e[q[1]]); return; }
+  const b = e.target.closest('.pki');
+  if (!b || b.classList.contains('have')) return;
+  const k = b.dataset.k;
+  if (pkSel.has(k)) pkSel.delete(k); else pkSel.add(k);
+  b.classList.toggle('sel', pkSel.has(k));
+  pkFoot();
+});
+if ($('#pkAdd')) $('#pkAdd').onclick = pkCommit;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#inf') && !$('#inf').hidden) infoClose(); else if ($('#pk') && !$('#pk').hidden) pkClose(); } });
 
 /* Dinlenme sayacı */
 let end = 0, iv = null, ac = null, tot = 1;
@@ -1399,7 +2222,7 @@ function clean() {
     }
     if (Object.keys(o).length) logs[d] = o;
   }
-  return {app: 'spor-takip', v: 3, days: S.days, names: S.names, logs, done: S.done, weekly: S.weekly, since: S.since};
+  return {app: 'spor-takip', v: 3, days: S.days, names: S.names, logs, done: S.done, weekly: S.weekly, prof: S.prof || {}, since: S.since};
 }
 
 const f1c = n => String(Math.round(n * 10) / 10);
@@ -1462,6 +2285,7 @@ if ($('#imp')) {
       if (!d) throw new Error('invalid');
       if (!confirm('Mevcut veriler yedekteki verilerle değiştirilsin mi?')) return;
       S = d;
+      if ($('#nform')) $('#nform').dataset.ok = '';
       syncPastMissed(S);
       syncWeeklySnapshots(S);
       save();
