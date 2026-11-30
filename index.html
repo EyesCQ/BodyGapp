@@ -3329,5 +3329,42 @@ window.addEventListener('load', () => {
   }
 });
 </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAXlxuKS_Oz-zYTY0mcQ6XXC5eIe_iF2_U",
+    authDomain: "bodygapp-dcaaa.firebaseapp.com",
+    projectId: "bodygapp-dcaaa",
+    storageBucket: "bodygapp-dcaaa.firebasestorage.app",
+    messagingSenderId: "1009608576526",
+    appId: "1:1009608576526:web:bcd1333f5070431d52b65f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Buluta Yedekle (Konsoldan veya bir butona bağlayarak çağırabilirsin)
+  window.syncToCloud = async (userId = "ramazan-ana-hesap") => {
+    const raw = localStorage.getItem('spor-takip-v3');
+    if (!raw) return;
+    await setDoc(doc(db, "backups", userId), {
+      payload: raw,
+      updatedAt: new Date().toISOString()
+    });
+    alert("Veriler buluta yedeklendi!");
+  };
+
+  // Buluttan Geri Yükle
+  window.restoreFromCloud = async (userId = "ramazan-ana-hesap") => {
+    const snap = await getDoc(doc(db, "backups", userId));
+    if (snap.exists()) {
+      localStorage.setItem('spor-takip-v3', snap.data().payload);
+      alert("Bulut yedeği yüklendi, sayfa yenileniyor.");
+      location.reload();
+    }
+  };
+</script>
 </body>
 </html>
